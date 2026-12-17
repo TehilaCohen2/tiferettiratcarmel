@@ -136,11 +136,12 @@ section.blk{padding-block:96px}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
 /* campaign */
-.camp{max-width:760px;margin-inline:auto;display:grid;gap:26px;justify-items:center;text-align:center}
-.camp .lead{font-size:clamp(1.15rem,2vw,1.35rem);max-width:60ch}
+.camp{max-width:900px;margin-inline:auto;display:grid;gap:26px;justify-items:center;text-align:center}
+.camp-text{display:grid;gap:14px}
+.camp .lead{font-size:clamp(1.15rem,2vw,1.35rem);max-width:none;line-height:1.55;margin:0}
 .camp .lead strong{font-weight:800;color:var(--gold-ink)}
 .goal{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%}
-.goal div{flex:1 1 220px;max-width:320px;display:grid;gap:2px;justify-items:center;padding:6px 22px;color:var(--ink)}
+.goal div{flex:1 1 220px;max-width:320px;display:grid;align-content:start;gap:2px;justify-items:center;padding:6px 22px;color:var(--ink)}
 .goal div>span{font-size:.95rem;font-weight:700;color:var(--gold-ink)}
 .goal b{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,5vw,3rem);line-height:1.15;direction:rtl;color:var(--ink)}
 .goal .count{display:inline-block;min-width:6.6ch;text-align:center;direction:ltr;color:var(--gold-ink)}
@@ -150,7 +151,7 @@ section.blk{padding-block:96px}
 .facts b[dir=ltr]{text-align:right}
 .head .tag{font-size:1.2rem;font-weight:500;color:var(--text-soft)}
 .facts{display:flex;gap:14px;flex-wrap:wrap}
-.facts div{flex:1 1 150px;display:grid;padding:14px 18px;border:1px solid var(--line);border-inline-start:3px solid var(--gold);background:var(--paper)}
+.facts div{flex:1 1 150px;display:grid;padding:4px 18px;border-inline-start:3px solid var(--gold)}
 .facts b{font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1.1;color:var(--gold-ink)}
 .facts span{font-size:.95rem;color:var(--text-soft)}
 
@@ -376,8 +377,11 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
     <span class="eyebrow">שותפים בהגשמת הצוואה</span>
     <h2 class="h2">ממשיכים את רצונו<br>מגשימים את <span class="foil">החלום</span> של הרב</h2>
     <svg class="orn"><use href="#orn"/></svg>
-    <p class="lead">הרב הקדיש את חייו לתורה ולמען הכלל, והותיר לנו מורשת גדולה וחלום שעדיין ממתין להגשמה. כעת מוטלת עלינו הזכות להיות שותפים בהקמת הישיבה שעליה חלם,<br>ולהפוך את רצונו למעשה של ממש.</p>
-    <p class="lead">אנו קוראים לכל מי שזכה להכיר את הרב, להוקיר את פועלו ולהתחבר לדרכו,<br>להצטרף אלינו במפעל החשוב הזה.<br><strong>כל תרומה, כל התחייבות וכל שותפות מקרבות אותנו צעד נוסף להגשמת צוואתו.</strong></p>
+    <div class="camp-text">
+      <p class="lead">הרב הקדיש את חייו לתורה ולמען הכלל, והותיר לנו מורשת גדולה<br>וחלום שעדיין ממתין להגשמה. כעת מוטלת עלינו הזכות להיות שותפים בהקמת הישיבה שעליה חלם,<br>ולהפוך את רצונו למעשה של ממש.</p>
+      <p class="lead">אנו קוראים לכל מי שזכה להכיר את הרב, להוקיר את פועלו ולהתחבר לדרכו,<br>להצטרף אלינו במפעל החשוב הזה.</p>
+      <p class="lead"><strong>כל תרומה, כל התחייבות וכל שותפות מקרבות אותנו<br>צעד נוסף להגשמת צוואתו.</strong></p>
+    </div>
     <div class="goal">
       <div><span>יעד הקמפיין</span><b class="num"><span class="count" data-to="1000000">1,000,000</span> <i>₪</i></b></div>
       <div><span>ימי הקמפיין</span><b>י"ט–כ' טבת</b><small dir="ltr">29–30.12</small></div>
@@ -402,7 +406,7 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
         <span><span class="ph">[שנת לידה]</span> – <span class="ph">[שנת פטירה]</span></span>
       </div>
       <div class="life-body">
-        <p class="first reveal">מו"ר הגאון רבי יחיאל מיכל שטרן זצוק"ל הקדיש את חייו לתורה, ולאהבת ישראל.<br>כבר מילדותו, שבה ניכרו כישרונותיו המיוחדים, דרך עשרות שנות עמל ויצירה תורנית ועד לפעילותו הענפה בטירת כרמל – חייו היו מסכת אחת של שקידה, ענווה, חסד ומסירות אין קץ.</p>
+        <p class="first reveal">מו"ר הגאון רבי יחיאל מיכל שטרן זצוק"ל הקדיש את חייו לתורה, ולאהבת ישראל.<br>כבר מילדותו, שבה ניכרו כישרונותיו המיוחדים, דרך עשרות שנות עמל ויצירה תורנית<br>ועד לפעילותו הענפה בטירת כרמל – חייו היו מסכת אחת של שקידה, ענווה, חסד ומסירות אין קץ.</p>
         <div class="facts reveal">
           <div><b dir="ltr">160+</b><span>ספרים שחיבר</span></div>
           <div><b>כ־25</b><span>שנה בטירת כרמל</span></div>
