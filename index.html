@@ -387,6 +387,19 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webk
 body.a11y-noanim .wl{clip-path:none!important;opacity:1!important}
 body.a11y-noanim .orn{clip-path:none!important}
 body.a11y-noanim .dark::before,body.a11y-noanim .facts div::before{transform:none!important}
+
+/* footer columns: contact + info */
+.ft-cols{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 72px;text-align:center}
+.ft-col{display:grid;gap:4px;justify-items:center;align-content:start}
+.ft-col b{color:var(--gold-text);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+/* phone: centered donate button in the will section; floating rounded donate pill instead of a full-width bar */
+@media (max-width:820px){.will-side>div:last-child{display:flex;justify-content:center}}
+@media (max-width:560px){
+  .fab{left:auto!important;right:auto;left:50%!important;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;border-radius:999px!important;padding:13px 30px!important;width:auto;white-space:nowrap}
+  .fab::after{display:block}
+  .qc{left:max(14px,env(safe-area-inset-left,0px))!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;background:none!important;padding:0!important}
+  .qc a{width:50px!important;height:50px!important;min-height:0!important;border-radius:50%!important;box-shadow:0 8px 22px -8px rgba(0,0,0,.55)!important}
+}
 /*candle:css*/
 /* ===== candle: slim strip under the banner ===== */
 .ner-strip{background:#141211;color:var(--bg);border-top:1px solid rgba(201,161,63,.35);border-bottom:1px solid rgba(201,161,63,.35)}
@@ -492,19 +505,6 @@ body.a11y-noanim .nr-strip{overflow-x:auto}
 .ns-count>div{min-width:0}
 @media (max-width:820px){.ns-count{white-space:normal}.ns-count span{line-height:1.35}}
 /*candle:css-end*/
-
-/* footer columns: contact + info */
-.ft-cols{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 72px;text-align:center}
-.ft-col{display:grid;gap:4px;justify-items:center;align-content:start}
-.ft-col b{color:var(--gold-text);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
-/* phone: centered donate button in the will section; floating rounded donate pill instead of a full-width bar */
-@media (max-width:820px){.will-side>div:last-child{display:flex;justify-content:center}}
-@media (max-width:560px){
-  .fab{left:auto!important;right:auto;left:50%!important;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;border-radius:999px!important;padding:13px 30px!important;width:auto;white-space:nowrap}
-  .fab::after{display:block}
-  .qc{left:max(14px,env(safe-area-inset-left,0px))!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;background:none!important;padding:0!important}
-  .qc a{width:50px!important;height:50px!important;min-height:0!important;border-radius:50%!important;box-shadow:0 8px 22px -8px rgba(0,0,0,.55)!important}
-}
 </style>
 <style>/* Torah font everywhere (approved 2026-12-17): Frank Ruhl Libre; headings 900 with a speckle mask like the banner */
 :root{--font:'Frank Ruhl Libre',serif;--display:'Frank Ruhl Libre',serif}
@@ -941,6 +941,7 @@ var CONFIG = {
   EMAILJS_PUBLIC_KEY: 'nXGPCR9gAAJez983k',    /* EmailJS → Account → Public Key */
   EMAILJS_SERVICE_ID: 'service_cf3t1d8',    /* EmailJS → Email Services → Service ID */
   EMAILJS_TEMPLATE_ID: 'template_urc5elf',   /* EmailJS → Email Templates → Template ID */
+  CANDLES_URL: '',          /* the candles sheet Web App URL (ends with /exec) */
   SHEET_URL: 'https://script.google.com/macros/s/AKfycbxh8kDgZMI23ShtI6T1SntEtEyAZA0TPivNottWtQKg1sNd9ccPKQHXuma8C02miLsM/exec'              /* כתובת ה־Web App של Apps Script (נגמרת ב־/exec) */
 };
 
@@ -1183,7 +1184,7 @@ document.addEventListener('dragstart',function(e){ if(e.target.tagName==='IMG') 
 })();
 /*candle:js*/
 (function(){
-  var URL=(window.CONFIG&&CONFIG.SHEET_URL)||'';
+  var URL=(window.CONFIG&&CONFIG.CANDLES_URL)||'';
   var B='img/anim/candle-body.webp', F='img/anim/candle-flame.webp';
   var wall=document.getElementById('nrWall'); if(!wall) return;
   var S=[], count=0, dlg=document.getElementById('nerDlg'), all=document.getElementById('nerAll');
