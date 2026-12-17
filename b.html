@@ -229,7 +229,7 @@ dialog.lb::backdrop{background:rgba(21,20,19,.92)}
 .lb-bar span{color:rgba(239,233,222,.75);font-size:.9rem;min-width:60px;text-align:center}
 
 /* contact */
-.contact{display:grid;grid-template-columns:1fr 1.35fr;gap:44px;max-width:1000px;margin-inline:auto}
+.contact{display:grid;grid-template-columns:1fr;gap:44px;max-width:680px;margin-inline:auto}
 .contact dl{margin:0;display:grid;gap:22px;align-content:start}
 .contact dt{font-size:.88rem;font-weight:700;letter-spacing:.03em;color:var(--gold-ink)}
 .contact dd{margin:0;font-size:1.15rem}
@@ -481,6 +481,19 @@ body.a11y-noanim .nr-strip{overflow-x:auto}
 .ns-count>div{min-width:0}
 @media (max-width:820px){.ns-count{white-space:normal}.ns-count span{line-height:1.35}}
 /*candle:css-end*/
+
+/* footer columns: contact + info */
+.ft-cols{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 72px;text-align:center}
+.ft-col{display:grid;gap:4px;justify-items:center;align-content:start}
+.ft-col b{color:var(--gold-text);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+/* phone: centered donate button in the will section; floating rounded donate pill instead of a full-width bar */
+@media (max-width:820px){.will-side>div:last-child{display:flex;justify-content:center}}
+@media (max-width:560px){
+  .fab{left:auto!important;right:auto;left:50%!important;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;border-radius:999px!important;padding:13px 30px!important;width:auto;white-space:nowrap}
+  .fab::after{display:block}
+  .qc{left:max(14px,env(safe-area-inset-left,0px))!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;background:none!important;padding:0!important}
+  .qc a{width:50px!important;height:50px!important;min-height:0!important;border-radius:50%!important;box-shadow:0 8px 22px -8px rgba(0,0,0,.55)!important}
+}
 </style>
 <style>/* Torah font everywhere (approved 2026-12-17): Frank Ruhl Libre; headings 900 with a speckle mask like the banner */
 :root{--font:'Frank Ruhl Libre',serif;--display:'Frank Ruhl Libre',serif}
@@ -675,12 +688,6 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
       <p>לתרומה, להנצחה או לכל שאלה על המיזם. נחזור בהקדם.</p>
     </div>
     <div class="contact">
-      <dl class="reveal">
-        <div><dt>טלפון ווואטסאפ</dt><dd><a class="big-phone" href="tel:+972527714000" dir="ltr">052-7714000</a>
-          <div class="call-row"><a class="call-btn tel" href="tel:+972527714000"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>שיחה</a><a class="call-btn wa" href="https://wa.me/972527714000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>וואטסאפ</a></div></dd></div>
-        <div><dt>מייל</dt><dd><a href="mailto:hatzvaa180@gmail.com" dir="ltr">hatzvaa180@gmail.com</a></dd></div>
-        <div><dt>עמותה</dt><dd>ע"ר 580677540</dd></div>
-      </dl>
       <form id="leadForm" novalidate class="reveal">
         <div class="row2">
           <label class="fld"><span>שם מלא</span><input id="f-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
@@ -714,8 +721,19 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
 
 <footer>
   <div class="wrap">
-    <span>מיזם "לקיים צוואתו" · ע"ר 580677540 · <a href="tel:+972527714000" dir="ltr">052-7714000</a></span>
-    <span><a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></span>
+    <div class="ft-cols">
+      <div class="ft-col"><b>צור קשר</b>
+        <a href="tel:+972527714000" dir="ltr">052-7714000</a>
+        <a href="https://wa.me/972527714000" target="_blank" rel="noopener">וואטסאפ</a>
+        <a href="mailto:hatzvaa180@gmail.com" dir="ltr">hatzvaa180@gmail.com</a>
+        <span>ע"ר 580677540</span>
+      </div>
+      <div class="ft-col"><b>מידע</b>
+        <a href="privacy.html">מדיניות פרטיות</a>
+        <a href="accessibility.html">הצהרת נגישות</a>
+      </div>
+    </div>
+    <span>מיזם "לקיים צוואתו"</span>
     <span class="credit">האתר נבנה על ידי <a href="https://tehilauto.com" target="_blank" rel="noopener">tehilauto · האוטומציה שמאחורי ההצלחה</a></span>
   </div>
 </footer>
