@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Rubik:wght@300;400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Rubik+Dirt&family=Rubik:wght@300;400;500;700;800;900&display=swap">
 <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <style>
 /* Brand from the designer's palette ("לקיים צוואתו"): cream paper, charcoal black, antique gold.
@@ -307,6 +307,17 @@ body.a11y-noanim .bn-glow.on,body.a11y-noanim #bn-candle-flame.live img,body.a11
 body.a11y-noanim .reveal{opacity:1!important;transform:none!important}
 /* focus */
 body.a11y-focus *:focus{outline:4px solid var(--gold-deep)!important;outline-offset:3px!important;box-shadow:0 0 0 7px rgba(238,214,136,.55)!important}
+</style>
+<style>/* Torah font everywhere (approved 2026-12-17): Frank Ruhl Libre; headings 900 with a speckle mask like the banner */
+:root{--font:'Frank Ruhl Libre',serif;--display:'Frank Ruhl Libre',serif}
+body{font-size:19px}
+body:not(.a11y-font) *:not(svg):not(svg *){font-family:'Frank Ruhl Libre',serif}
+.disp,.head h2,.h2,.goal b,.facts b,.ic-line,.doc-bar h2{font-weight:900!important}
+.head h2,.h2,.goal b,.facts b,.ic-line,.doc-bar h2{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.5%27%20numOctaves%3D%273%27%20seed%3D%277%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20-14%200%200%200%209.8%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.5%27%20numOctaves%3D%273%27%20seed%3D%277%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%20-14%200%200%200%209.8%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E");-webkit-mask-size:260px;mask-size:260px}
+.head h2,.h2{font-size:clamp(2.4rem,5.4vw,3.9rem);line-height:1.25}
+.camp .lead{font-size:clamp(1.25rem,2.1vw,1.45rem)}
+.life-body p,.dark p{font-size:1.12rem} .life-body .first{font-size:1.35rem}
+.btn,.eyebrow,.goal div>span,nav a{font-weight:700}
 /*legal:css*/
 dialog.doc{width:min(760px,calc(100vw - 32px));max-height:min(86vh,900px);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;background:var(--paper);color:var(--text);padding:0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 dialog.doc[open]{display:flex;flex-direction:column}
