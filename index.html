@@ -854,7 +854,9 @@ var CONFIG = {
     var hdr=document.querySelector('header.top');
     function setHdr(){if(hdr) document.documentElement.style.setProperty('--hdr',hdr.offsetHeight+'px');}
     setHdr(); window.addEventListener('resize',setHdr);
-    var tall=window.innerHeight>window.innerWidth, R=tall?'9x16':'16x9', D='media/';
+    /* pick the render whose shape is closest to the hero, so "cover" never crops the words, the Rav or the candle */
+    var ar=hero.clientWidth/Math.max(1,hero.clientHeight);
+    var R=ar<.75?'9x16':ar<1.15?'1x1':ar<1.55?'4x3':ar<2.05?'16x9':'21x9', D='media/';
     var userPaused=false, visible=true, looping=false;
     function noMotion(){return reduce||document.body.classList.contains('a11y-noanim');}
     function showStill(){still.src=D+'opening-end-'+R+'.webp'; still.hidden=false; vm.pause(); vl.pause(); vm.style.visibility=vl.style.visibility='hidden'; hero.classList.add('done'); pb.hidden=true;}
