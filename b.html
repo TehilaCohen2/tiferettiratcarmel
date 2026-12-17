@@ -578,6 +578,7 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
 <ul>
   <li>כדי לחזור לפונים בנושא הקמפיין, התרומה או הקדשה, לפי מה שנכתב בפנייה.</li>
   <li>כדי לנהל מעקב אחרי הפניות, כך שאף פנייה לא תלך לאיבוד.</li>
+  <li>אם נמסרה כתובת מייל, כדי לשלוח אליה מייל אחד שמאשר שהפנייה התקבלה.</li>
 </ul>
 <p>לא נשלח דיוור שיווקי בלי הסכמה נפרדת ומפורשת, ולא נעשה במידע שימוש למטרה אחרת.</p>
 
@@ -587,7 +588,7 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
 <h3>איפה המידע נשמר ומי מקבל אותו</h3>
 <p>פרטי הפנייה נשלחים בשני ערוצים, שניהם בחשבונות של העמותה:</p>
 <ul>
-  <li><b>Google Sheets</b> (Google): טבלת מעקב פניות בחשבון ה־Google של העמותה.</li>
+  <li><b>Google Sheets</b> (Google): טבלת מעקב פניות בחשבון ה־Google של העמותה. מאותו חשבון נשלח גם מייל האישור לפונה.</li>
   <li><b>EmailJS</b>: שירות שמעביר את הפנייה כמייל לתיבת הדואר של העמותה.</li>
 </ul>
 <p>האתר מאוחסן ב־<b>GitHub Pages</b>, והגופנים נטענים מ־<b>Google Fonts</b>. השרתים של חלק מהשירותים האלה נמצאים מחוץ לישראל, בעיקר בארצות הברית, והם פועלים לפי תנאי אבטחה ופרטיות מקובלים.</p>
@@ -777,7 +778,7 @@ var CONFIG = {
     Promise.all(jobs.map(function(p){return p.then(function(v){return {ok:true,v:v}},function(err){return {ok:false,err:err}})})).then(function(res){
       var good=res.filter(function(r){return r.ok}).length;
       send.disabled=false; send.textContent='שליחה';
-      if(good){ markSent(); form.reset(); msg.className='form-msg ok'; msg.textContent='תודה, הפנייה התקבלה. נחזור בהקדם.'; }
+      if(good){ markSent(); form.reset(); msg.className='form-msg ok'; msg.textContent=(data.email?'תודה, הפנייה התקבלה, ושלחנו אישור למייל שלך. נחזור בהקדם.':'תודה, הפנייה התקבלה. נחזור בהקדם.'); }
       else { msg.className='form-msg bad'; msg.textContent='השליחה לא הצליחה. אפשר לנסות שוב, או להתקשר אלינו.'; if(window.console) console.error(res); }
     });
   });
