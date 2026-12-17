@@ -301,6 +301,25 @@ body.a11y-noanim .bn-glow.on,body.a11y-noanim #bn-candle-flame.live img,body.a11
 body.a11y-noanim .reveal{opacity:1!important;transform:none!important}
 /* focus */
 body.a11y-focus *:focus{outline:4px solid var(--gold-deep)!important;outline-offset:3px!important;box-shadow:0 0 0 7px rgba(238,214,136,.55)!important}
+/*legal:css*/
+dialog.doc{width:min(760px,calc(100vw - 32px));max-height:min(86vh,900px);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;background:var(--paper);color:var(--text);padding:0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog.doc[open]{display:flex;flex-direction:column}
+dialog.doc::backdrop{background:rgba(21,20,19,.78)}
+.doc-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--bg)}
+.doc-bar h2{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.2;color:var(--ink);margin:0}
+.doc-x{background:none;border:1.5px solid var(--line);border-radius:999px;width:40px;height:40px;font:inherit;font-size:1.2rem;line-height:1;cursor:pointer;color:var(--ink);flex-shrink:0}
+.doc-x:hover{background:var(--ink);color:var(--gold-hi)}
+.doc-body{overflow-y:auto;padding:18px 26px 28px;font-size:1rem;line-height:1.8}
+.doc-body .meta{color:var(--text-soft);font-size:.9rem;margin:0 0 18px}
+.doc-body h3{font-size:1.12rem;font-weight:800;color:var(--ink);margin:26px 0 6px}
+.doc-body p{margin:0 0 10px}
+.doc-body ul{margin:0 0 10px;padding-inline-start:22px}
+.doc-body li{margin-bottom:5px}
+.doc-body a{color:var(--gold-ink)}
+.doc-body .box{background:var(--bg);border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:8px;padding:14px 18px;margin:12px 0}
+body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;color:#000!important}
+@media (max-width:600px){.doc-body{padding:14px 18px 24px}.doc-bar{padding:12px 16px}.doc-bar h2{font-size:1.4rem}}
+/*legal:css-end*/
 </style>
 </head>
 <body>
@@ -471,7 +490,7 @@ body.a11y-focus *:focus{outline:4px solid var(--gold-deep)!important;outline-off
         <label class="fld"><span>הודעה <small>(לא חובה)</small></span><textarea id="f-msg" name="message" rows="4" maxlength="1500"></textarea></label>
         <div class="hp" aria-hidden="true"><label>חברה<input name="company" tabindex="-1" autocomplete="off"></label></div>
         <div>
-          <label class="check"><input id="f-ok" type="checkbox" required aria-describedby="e-ok"><span>הפרטים ישמשו רק לחזרה בנושא הקמפיין, לפי <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> (נפתחת בלשונית חדשה).</span></label>
+          <label class="check"><input id="f-ok" type="checkbox" required aria-describedby="e-ok"><span>הפרטים ישמשו רק לחזרה בנושא הקמפיין, לפי <a href="privacy.html">מדיניות הפרטיות</a>.</span></label>
           <span class="err" id="e-ok"></span>
         </div>
         <button class="btn" type="submit" id="f-send">שליחה</button>
@@ -512,6 +531,115 @@ body.a11y-focus *:focus{outline:4px solid var(--gold-deep)!important;outline-off
   <button type="button" class="a11y-reset-btn" id="a11y-reset">↺ איפוס הגדרות</button>
   <a class="a11y-statement" href="accessibility.html">הצהרת נגישות</a>
 </div>
+<!--legal-->
+<dialog class="doc" id="doc-privacy" aria-labelledby="doc-privacy-t">
+<div class="doc-bar"><h2 id="doc-privacy-t">מדיניות פרטיות</h2><button type="button" class="doc-x" aria-label="סגירת מדיניות פרטיות">✕</button></div>
+<div class="doc-body" tabindex="0">
+<p class="meta">עודכן לאחרונה: <span class="ph">[תאריך העלייה לאוויר]</span> · גרסה 1.0</p>
+
+<p>אתר הקמפיין "לקיים צוואתו" מקים ישיבה לזכרו של מו"ר הגאון רבי יחיאל מיכל שטרן זצוק"ל. אנחנו שומרים על הפרטים שנמסרים לנו, ומשתמשים בהם רק לצורך שלשמו נמסרו. כאן מוסבר בפשטות איזה מידע נאסף, למה, איפה הוא נשמר ואיך אפשר לעיין בו או לבקש למחוק אותו. המדיניות נכתבה לפי חוק הגנת הפרטיות, התשמ"א־1981, ותיקוניו.</p>
+
+<h3>מי אחראי על המידע</h3>
+<p>האתר מופעל על ידי <span class="ph">[שם העמותה]</span>, ע"ר <span class="ph">[מספר עמותה]</span>, <span class="ph">[כתובת]</span>. העמותה היא האחראית על המידע שנאסף באתר.</p>
+
+<h3>איזה מידע נאסף</h3>
+<ul>
+  <li><b>בטופס יצירת הקשר:</b> שם מלא וטלפון (חובה), ולבחירה גם מייל, סוג הפנייה ותוכן ההודעה. בנוסף נשמרים מועד השליחה והעמוד שממנו נשלחה הפנייה.</li>
+  <li><b>מידע טכני בסיסי:</b> כמו בכל אתר, השרתים שמגישים את האתר ואת הגופנים רושמים כתובת IP וסוג דפדפן לצורכי תפעול ואבטחה.</li>
+</ul>
+<p>אין חובה חוקית למסור את הפרטים. מסירתם נעשית מרצון, וללא שם וטלפון לא נוכל לחזור לפנייה.</p>
+
+<h3>למה משתמשים במידע</h3>
+<ul>
+  <li>כדי לחזור לפונים בנושא הקמפיין, התרומה או הקדשה, לפי מה שנכתב בפנייה.</li>
+  <li>כדי לנהל מעקב אחרי הפניות, כך שאף פנייה לא תלך לאיבוד.</li>
+</ul>
+<p>לא נשלח דיוור שיווקי בלי הסכמה נפרדת ומפורשת, ולא נעשה במידע שימוש למטרה אחרת.</p>
+
+<h3>תרומות ותשלומים</h3>
+<p>האתר עצמו לא אוסף פרטי אשראי. התרומה מתבצעת בעמוד מאובטח של חברת הסליקה <span class="ph">[שם חברת הסליקה, למשל נדרים פלוס]</span>, ופרטי התשלום נמסרים ישירות לה, לפי מדיניות הפרטיות שלה. הקבלה נשלחת על ידי חברת הסליקה או העמותה.</p>
+
+<h3>איפה המידע נשמר ומי מקבל אותו</h3>
+<p>פרטי הפנייה נשלחים בשני ערוצים, שניהם בחשבונות של העמותה:</p>
+<ul>
+  <li><b>Google Sheets</b> (Google): טבלת מעקב פניות בחשבון ה־Google של העמותה.</li>
+  <li><b>EmailJS</b>: שירות שמעביר את הפנייה כמייל לתיבת הדואר של העמותה.</li>
+</ul>
+<p>האתר מאוחסן ב־<b>GitHub Pages</b>, והגופנים נטענים מ־<b>Google Fonts</b>. השרתים של חלק מהשירותים האלה נמצאים מחוץ לישראל, בעיקר בארצות הברית, והם פועלים לפי תנאי אבטחה ופרטיות מקובלים.</p>
+<p>המידע לא נמכר ולא נמסר לאף גורם אחר, אלא אם החוק מחייב זאת.</p>
+
+<h3>כמה זמן המידע נשמר</h3>
+<p>פרטי הפניות נשמרים עד <span class="ph">[12 חודשים]</span> מסיום הקמפיין, ואחר כך נמחקים, אלא אם נדרש לשמור אותם לפי חוק, למשל לצורך קבלות על תרומות.</p>
+
+<h3>אבטחת המידע</h3>
+<p>הגישה לטבלת הפניות ולתיבת המייל מוגבלת לאנשי העמותה שמטפלים בקמפיין, והחשבונות מוגנים בסיסמה ובאימות דו־שלבי. האתר מוגש בחיבור מוצפן (HTTPS). אף מערכת אינה חסינה לחלוטין, אבל אנחנו נוקטים אמצעים סבירים כדי להגן על המידע.</p>
+
+<h3>עוגיות ואחסון בדפדפן</h3>
+<p>האתר לא משתמש בעוגיות מעקב או פרסום, ולא בכלי סטטיסטיקה. בדפדפן נשמרים רק שני דברים קטנים, שלא יוצאים מהמכשיר: העדפות תפריט הנגישות, ושעת שליחת הטופס האחרונה, כדי למנוע שליחה כפולה בטעות.</p>
+
+<h3>הזכויות לגבי המידע</h3>
+<ul>
+  <li><b>עיון:</b> אפשר לבקש לראות את המידע שנשמר.</li>
+  <li><b>תיקון:</b> אפשר לבקש לתקן מידע שגוי או לא מעודכן.</li>
+  <li><b>מחיקה:</b> אפשר לבקש למחוק את הפרטים, וגם לבקש שלא יפנו יותר.</li>
+</ul>
+<p>נענה לבקשה בתוך 30 יום.</p>
+
+<h3>פנייה בנושא פרטיות</h3>
+<div class="box">
+  <p>מייל: <span class="ph">[כתובת מייל של העמותה]</span></p>
+  <p style="margin:0">טלפון: <span class="ph">[מספר טלפון]</span></p>
+</div>
+
+<h3>עדכון המדיניות</h3>
+<p>אם המדיניות תשתנה, הנוסח המעודכן יפורסם בעמוד זה עם תאריך העדכון.</p>
+</div>
+</dialog>
+<dialog class="doc" id="doc-a11y" aria-labelledby="doc-a11y-t">
+<div class="doc-bar"><h2 id="doc-a11y-t">הצהרת נגישות</h2><button type="button" class="doc-x" aria-label="סגירת הצהרת נגישות">✕</button></div>
+<div class="doc-body" tabindex="0">
+<p class="meta">עודכן לאחרונה: <span class="ph">[תאריך העלייה לאוויר]</span></p>
+
+<p><span class="ph">[שם העמותה]</span> רואה חשיבות בכך שכל אחד יוכל לגלוש באתר הקמפיין "לקיים צוואתו", לקרוא עליו ולפנות אלינו, גם אנשים עם מוגבלות. אנחנו פועלים להנגשת האתר לפי התקן הישראלי ת"י 5568 ברמה AA, המבוסס על WCAG 2.0, ולתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג־2013.</p>
+
+<h3>התאמות הנגישות שבוצעו באתר</h3>
+<ul>
+  <li>שפת האתר וכיוון הכתיבה (עברית, מימין לשמאל) מוגדרים בקוד.</li>
+  <li>מבנה סמנטי: אזורי כותרת, ניווט, תוכן ראשי ותחתית, וכותרות מסודרות לפי רמות.</li>
+  <li>קישור "דילוג לתוכן" בתחילת העמוד, לגלישה במקלדת.</li>
+  <li>כל הכפתורים, הקישורים ושדות הטופס נגישים במקלדת, עם סימון פוקוס בולט.</li>
+  <li>לתמונות בעלות משמעות יש טקסט חלופי, ותמונות קישוטיות מוסתרות מקוראי מסך.</li>
+  <li>לכל שדה בטופס יש תווית. הודעות שגיאה מוצגות במילים ליד השדה, והפוקוס עובר לשדה הראשון שיש בו שגיאה.</li>
+  <li>ניגודיות הצבעים של הטקסטים נבדקה ותוקנה לפי דרישות התקן.</li>
+  <li>האתר מתאים את עצמו למסכי טלפון ולהגדלת תצוגה עד 200%.</li>
+  <li>מי שהגדיר במכשיר "הפחתת תנועה" יקבל את האתר בלי אנימציות.</li>
+</ul>
+
+<h3>תפריט הנגישות</h3>
+<p>בצד המסך יש כפתור עם סמל נגישות, שפותח תפריט עם האפשרויות האלה: הגדלת טקסט, ניגודיות גבוהה, גופן קריא, הדגשת קישורים, ריווח טקסט, עצירת אנימציות והדגשת פוקוס. ההגדרות נשמרות בדפדפן לביקור הבא. התפריט הוא כלי עזר נוסף, והאתר עצמו בנוי נגיש גם בלעדיו.</p>
+
+<h3>מגבלות ידועות</h3>
+<ul>
+  <li>אנימציית הפתיחה (אותיות שמתחברות למילים) היא קישוט. כל הטקסט שמופיע בה כתוב גם בקוד, וקורא מסך מקריא אותו.</li>
+  <li>עמוד התרומה עצמו מופעל על ידי חברת הסליקה, והנגישות שלו באחריותה.</li>
+  <li><span class="ph">[אם יתווסף סרטון: כתוביות / תיאור]</span></li>
+</ul>
+<p>אנחנו ממשיכים לשפר את הנגישות. אם נתקלת בבעיה כלשהי, נשמח לשמוע.</p>
+
+<h3>דיווח על בעיית נגישות או בקשת התאמה</h3>
+<p>אפשר לפנות אלינו בכל אחת מהדרכים האלה, ונחזור בהקדם:</p>
+<div class="box">
+  <p>טלפון: <span class="ph">[מספר טלפון]</span></p>
+  <p>מייל: <span class="ph">[כתובת מייל של העמותה]</span></p>
+  <p style="margin:0">כתובת: <span class="ph">[כתובת העמותה]</span></p>
+</div>
+<p>כדי שנוכל לטפל בפנייה, כדאי לציין מה הבעיה, באיזה עמוד, ובאיזה דפדפן או טכנולוגיה מסייעת היה השימוש.</p>
+
+<h3>הסדרי נגישות פיזיים</h3>
+<p><span class="ph">[אם יש לעמותה משרד שמקבל קהל: כתובת, האם יש חניית נכים, מעלית או כניסה נגישה. אם אין קבלת קהל, לכתוב: "לעמותה אין משרד לקבלת קהל, והשירות ניתן בטלפון ובמייל".]</span></p>
+</div>
+</dialog>
+<!--/legal-->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog class="lb" id="lb" aria-label="תמונה מוגדלת">
@@ -825,6 +953,18 @@ var CONFIG = {
   document.addEventListener('click',function(e){if(panel.classList.contains('open')&&!panel.contains(e.target)&&!btn.contains(e.target)) setOpen(false,false);});
   try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}'); Object.keys(saved).forEach(function(f){if(saved[f]) apply(f,true);});}catch(e){}
 })();
+/*legal:js*/
+(function(){
+  function open(id){var d=document.getElementById(id); if(!d||!d.showModal) return false; var p=document.getElementById('a11y-panel'); if(p&&p.classList.contains('open')){p.classList.remove('open');var b=document.getElementById('a11y-btn');if(b)b.setAttribute('aria-expanded','false');}
+    d.showModal(); d.querySelector('.doc-body').scrollTop=0; d.querySelector('.doc-x').focus(); return true;}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="privacy.html"],a[href="accessibility.html"]'); if(!a) return;
+    if(open(a.getAttribute('href')==='privacy.html'?'doc-privacy':'doc-a11y')) e.preventDefault();});
+  [].forEach.call(document.querySelectorAll('dialog.doc'),function(d){
+    d.querySelector('.doc-x').addEventListener('click',function(){d.close()});
+    d.addEventListener('click',function(e){if(e.target===d) d.close();});
+  });
+})();
+/*legal:js-end*/
 </script>
 </body>
 </html>
