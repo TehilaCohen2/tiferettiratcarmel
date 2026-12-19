@@ -1008,7 +1008,7 @@ var CONFIG = {
   /* ---------- donate buttons ---------- */
   document.querySelectorAll('.js-donate').forEach(function(a){
     if(CONFIG.DONATE_URL){a.href=CONFIG.DONATE_URL; a.target='_blank'; a.rel='noopener';}
-    else a.addEventListener('click',function(e){e.preventDefault(); toast('קישור התרומה יחובר כשיגיע מהכולל');});
+    else a.addEventListener('click',function(){var s=$('f-type'); if(s) s.value='תרומה'; setTimeout(function(){var n=$('f-name'); if(n) n.focus({preventScroll:true});},700);}); /* until the donation link arrives: the button leads to the form with "תרומה" chosen */
   });
 
   /* ---------- nav highlight + reveal ---------- */
