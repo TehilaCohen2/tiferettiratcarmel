@@ -497,6 +497,9 @@ body.a11y-noanim .nr-strip{overflow-x:auto}
 .ns-count{min-width:0}
 .ns-count>div{min-width:0}
 @media (max-width:820px){.ns-count{white-space:normal}.ns-count span{line-height:1.35}}
+
+/* hidden must win over display rules inside the candle dialogs */
+dialog.ner-dlg [hidden],dialog.ner-all [hidden],.ner-strip [hidden]{display:none!important}
 /*candle:css-end*/
 </style>
 <style>/* Torah font everywhere (approved 2026-12-17): Frank Ruhl Libre; headings 900 with a speckle mask like the banner */
