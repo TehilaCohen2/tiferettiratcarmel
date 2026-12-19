@@ -209,9 +209,11 @@ section.blk{padding-block:96px}
 .will-side p b{color:var(--gold-text)}
 @media (max-width:820px){.will{grid-template-columns:1fr;gap:40px}.will-photo{max-width:340px}}
 /* gallery */
-.gallery{columns:3 150px;column-gap:16px}
-@media (max-width:520px){.gallery{column-gap:10px}.gallery button{margin-bottom:10px}}
-.gallery button{all:unset;display:block;width:100%;margin:0 0 16px;break-inside:avoid;cursor:zoom-in;border-radius:6px}
+.gallery{display:flex;flex-direction:column;gap:16px}
+.g-row{display:flex;gap:16px}
+.gallery .g-row img{height:100%;object-fit:cover}
+@media (max-width:520px){.gallery,.g-row{gap:10px}}
+.gallery button{all:unset;display:block;flex:1 1 0;min-width:0;cursor:zoom-in;border-radius:6px}
 .gallery button:focus-visible{outline:3px solid var(--gold-deep);outline-offset:3px}
 .gallery .ph-img{border-radius:6px;transition:transform .4s,border-color .4s}
 .gallery img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);transition:transform .4s,border-color .4s}
@@ -1046,6 +1048,21 @@ var CONFIG = {
   } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
 
   /* ---------- gallery lightbox ---------- */
+  /* gallery: justified rows, every row full width so all photos end on one line */
+  (function(){var g=$('gal'); if(!g) return; var items=[].slice.call(g.querySelectorAll('button'));
+    var R=items.map(function(b){var m=b.querySelector('img'); return m?((+m.getAttribute('width'))/(+m.getAttribute('height'))||1):1;});
+    var lastW=0;
+    function lay(){var W=g.clientWidth; if(!W||W===lastW) return; lastW=W;
+      var gap=W<=520?10:16, T=W<=520?140:W<=900?200:250, n=R.length, dp=[0], from=[0];
+      for(var i=1;i<=n;i++){dp[i]=Infinity; var s=0;
+        for(var j=i-1;j>=0&&i-j<=5;j--){s+=R[j]; var h=(W-gap*(i-j-1))/s, c=dp[j]+Math.pow((h-T)/T,2); if(c<dp[i]){dp[i]=c;from[i]=j;}}}
+      var cuts=[], k=n; while(k>0){cuts.unshift([from[k],k]); k=from[k];}
+      g.innerHTML='';
+      cuts.forEach(function(c){var row=document.createElement('div'); row.className='g-row'; var s=0; for(var y=c[0];y<c[1];y++) s+=R[y]; row.style.height=((W-gap*(c[1]-c[0]-1))/s).toFixed(2)+'px';
+        for(var x=c[0];x<c[1];x++){items[x].style.flexGrow=R[x]; row.appendChild(items[x]);} g.appendChild(row);});
+    }
+    lay(); if(window.ResizeObserver) new ResizeObserver(lay).observe(g); else addEventListener('resize',lay);
+  })();
   var gal=[].slice.call(document.querySelectorAll('#gal button')), lb=$('lb'), cur=0;
   function showImg(i){
     cur=(i+gal.length)%gal.length;
