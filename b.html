@@ -770,7 +770,7 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
       <div class="nr-big" id="nrBig" role="img" aria-label="נר זיכרון"><img class="b" src="img/anim/candle-body.webp" alt=""><img class="f" src="img/anim/candle-flame.webp" alt=""></div>
     </div>
     <div class="nr-panel">
-      <div class="nr-count" aria-live="polite"><b id="nrCount">0</b><span>נרות הודלקו לעילוי נשמת הרב</span></div>
+      <div class="nr-count" aria-live="polite"><b id="nrCount">0</b><span id="nrLabel">נרות הודלקו לעילוי נשמת הרב</span></div>
       <form class="nr-form" id="nrForm" novalidate>
         <label for="nr-name">שם המדליק<input type="text" id="nr-name" maxlength="40" autocomplete="name" placeholder="למשל: משפחת כהן"></label>
         <label for="nr-req">בקשה או תפילה <small>(לא חובה)</small><textarea id="nr-req" maxlength="140" placeholder="למשל: לרפואת…, להצלחת הילדים, לזיווג הגון"></textarea></label>
@@ -1328,7 +1328,8 @@ document.addEventListener('dragstart',function(e){ if(e.target.tagName==='IMG') 
   function ago(t){ if(!t) return ''; var m=Math.round((Date.now()-t)/60000); if(m<1) return 'עכשיו'; if(m<60) return 'לפני '+m+' דקות'; var h=Math.round(m/60); if(h<24) return h===1?'לפני שעה':'לפני '+h+' שעות'; var d=Math.round(h/24); return d===1?'אתמול':'לפני '+d+' ימים'; }
   function setCount(){ ['nsCount','nrCount','naCount'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.textContent=fmt(count); el.hidden=!count; } });
     var g=document.getElementById('goalNer'); if(g) g.textContent=count?fmt(count)+' נרות הודלקו · להדלקת נר':'להדלקת נר לעילוי נשמת הרב';
-    document.getElementById('nsLabel').textContent=count?'נרות הודלקו לעילוי נשמת הרב':'היו הראשונים להדליק נר לעילוי נשמת הרב'; }
+    var lab=count>1?'נרות הודלקו לעילוי נשמת הרב':count===1?'נר הודלק לעילוי נשמת הרב':'היו הראשונים להדליק נר לעילוי נשמת הרב';
+    document.getElementById('nsLabel').textContent=lab; var nl=document.getElementById('nrLabel'); if(nl) nl.textContent=lab; }
   function chip(x){ var li=document.createElement('li'); li.innerHTML=mini()+'<b></b>'+(x.r?'<i></i>':''); li.querySelector('b').textContent=x.n||'בעילום שם'; if(x.r) li.querySelector('i').textContent='· '+x.r; return li; }
   function render(){ wall.innerHTML=''; var list=S.slice(0,40), moving=list.length>=10;
     wall.classList.toggle('still',!moving);   // a few candles: shown once, no movement
