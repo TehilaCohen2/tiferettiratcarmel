@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tiferettiratcarmel.co.il/</loc><lastmod>2026-12-19</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://tiferettiratcarmel.co.il/</loc><lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/rav-portrait-cut.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g01-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g02-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g03-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g04-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g05-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g06-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g07-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g08-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g09-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g10-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g11-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g12-f.webp</image:loc></image:image>
+    <image:image><image:loc>https://tiferettiratcarmel.co.il/img/gal/g13-f.webp</image:loc></image:image>
+  </url>
   <url><loc>https://tiferettiratcarmel.co.il/privacy.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://tiferettiratcarmel.co.il/accessibility.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://tiferettiratcarmel.co.il/terms.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>
