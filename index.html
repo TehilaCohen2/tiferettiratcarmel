@@ -398,6 +398,8 @@ body.a11y-noanim .dark::before,body.a11y-noanim .facts div::before{transform:non
 .ft-col{display:grid;gap:4px;justify-items:center;align-content:start}
 .ft-memorial{color:var(--gold-text);font-weight:700;font-size:.95rem}
 .ft-col b{color:var(--gold-text);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+.ft-org{padding-top:calc(1.6em + 8px);gap:12px}
+@media (max-width:620px){.ft-org{order:3;flex-basis:100%;padding-top:0;gap:4px}}
 /* phone: centered donate button in the will section; floating rounded donate pill instead of a full-width bar */
 @media (max-width:820px){.will-side>div:last-child{display:flex;justify-content:center}}
 @media (max-width:560px){
@@ -747,12 +749,14 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
 <footer>
   <div class="wrap">
     <div class="ft-cols">
+      <div class="ft-col ft-org">
+        <span>עמותת "תפארת טירת כרמל"</span>
+        <span>ע"ר 580677540</span>
+      </div>
       <div class="ft-col"><b>צור קשר</b>
         <a href="tel:+972527714000" dir="ltr">052-7714000</a>
         <a href="https://wa.me/972527714000" target="_blank" rel="noopener">וואטסאפ</a>
         <a href="mailto:hatzvaa180@gmail.com" dir="ltr">hatzvaa180@gmail.com</a>
-        <span>עמותת "תפארת טירת כרמל"</span>
-        <span>ע"ר 580677540</span>
       </div>
       <div class="ft-col"><b>מידע</b>
         <a href="privacy.html">מדיניות פרטיות</a>
