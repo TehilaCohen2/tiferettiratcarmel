@@ -260,9 +260,11 @@ footer{background:var(--ink-2);border-top:3px solid var(--gold-line);font-size:.
 footer .wrap{padding-block:24px 150px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 footer a:hover{color:var(--gold-hi)}
-footer .credit{width:100%;text-align:center;font-size:.78rem;opacity:.85;padding-top:10px;border-top:1px solid rgba(239,233,222,.12)}
-footer .credit a{text-decoration:none;color:var(--gold-text)}
-footer .credit a:hover{text-decoration:underline}
+footer .credit{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px;padding-top:22px;border-top:1px solid rgba(239,233,222,.12);text-decoration:none;color:var(--gold-text);font-size:1rem;font-weight:500}
+footer .credit img{width:auto;height:96px;transition:transform .3s}
+footer .credit b{font-weight:800}
+footer .credit:hover span{text-decoration:underline}footer .credit:hover img{transform:scale(1.04)}
+@media (max-width:520px){footer .credit{font-size:.92rem}footer .credit img{height:84px}}
 @media (min-width:821px){footer .wrap{padding-block:24px 104px}}
 
 /* donate now: always on screen */
@@ -752,7 +754,7 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
     </div>
     <span class="ft-memorial">האתר הוקם לע"נ הרב מיכל שטרן זצ"ל</span>
     <span>מיזם "לקיים צוואתו"</span>
-    <span class="credit">האתר נבנה על ידי <a href="https://tehilauto.com" target="_blank" rel="noopener">tehilauto · האוטומציה שמאחורי ההצלחה</a></span>
+    <a class="credit" href="https://tehilauto.com" target="_blank" rel="noopener" aria-label="האתר נבנה על ידי תהילה, tehilauto (נפתח בחלון חדש)"><img src="img/tehila-logo-light.png" width="136" height="200" alt="" loading="lazy" decoding="async"><span>האתר נבנה על ידי <b>tehilauto</b> · האוטומציה שמאחורי ההצלחה</span></a>
   </div>
 </footer>
 
