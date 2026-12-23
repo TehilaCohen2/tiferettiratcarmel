@@ -537,6 +537,7 @@ dialog.ner-dlg [hidden],dialog.ner-all [hidden],.ner-strip [hidden]{display:none
 .na-list li i.k{display:block}
 .nr-lbl{margin:0 0 -4px;font-size:.92rem;font-weight:700;color:var(--gold-text)}
 .nr-lbl small{font-weight:400;color:rgba(239,233,222,.68)}
+@media (max-width:440px){.ner-strip .wrap{grid-template-columns:1fr}.ner-strip .ns-btn{justify-self:stretch;justify-content:center}.ner-strip .nr-strip{grid-row:3}}
 /*candle:css-end*/
 </style>
 <style>/* Torah font everywhere (approved 2026-12-17): Frank Ruhl Libre; headings 900 with a speckle mask like the banner */
@@ -625,7 +626,7 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
   <div class="wrap">
     <div class="ns-count"><span class="nr-mini" aria-hidden="true"><img class="b" src="img/anim/candle-body.webp" alt=""><img class="f" src="img/anim/candle-flame.webp" alt=""></span><div><b id="nsCount">0</b><span id="nsLabel">נרות הודלקו לעילוי נשמת הרב</span><button type="button" class="ns-all" id="nsAll">לכל הנרות שהודלקו</button></div></div>
     <div class="nr-strip" title="לכל הנרות שהודלקו"><ul class="nr-wall" id="nrWall"></ul></div>
-    <a class="ns-btn" href="#ner"><span class="nr-mini" aria-hidden="true"><img class="b" src="img/anim/candle-body.webp" alt=""><img class="f" src="img/anim/candle-flame.webp" alt=""></span>הדליקו נר<span class="arr" aria-hidden="true">←</span></a>
+    <a class="ns-btn" href="#ner"><span class="nr-mini" aria-hidden="true"><img class="b" src="img/anim/candle-body.webp" alt=""><img class="f" src="img/anim/candle-flame.webp" alt=""></span>הדליקו נר וקחו קבלה<span class="arr" aria-hidden="true">←</span></a>
   </div>
 </section>
 <!--/candle-strip-->
@@ -644,23 +645,8 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
       <div><span>יעד המיזם</span><b class="num"><span class="count" data-to="1000000">1,000,000</span> <i>₪</i></b></div>
       <div><span>ימי המיזם</span><b>כ"ה–כ"ו טבת</b><small dir="ltr">4–5.1</small></div>
     </div>
-    <a class="goal-ner" id="goalNer" href="#ner">להדלקת נר לעילוי נשמת הרב</a>
+    <a class="goal-ner" id="goalNer" href="#ner">הדליקו נר וקחו קבלה לע"נ הרב</a>
     <div class="don-row"><a class="btn gold js-donate" href="#contact">שותפים בהגשמת הצוואה</a><a class="btn bit" href="https://nedar.im/hSMj" target="_blank" rel="noopener">תרומה בביט<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
-  </div>
-</section>
-
-<!-- ===== designer banners (loop) ===== -->
-<section class="ban" id="banners" aria-roledescription="קרוסלה" aria-label="באנרים של המיזם">
-  <div class="wrap">
-    <div class="ban-stage" id="banStage">
-      <a class="ban-sl js-donate on" href="#contact" role="group" aria-roledescription="שקופית" aria-label="1 מתוך 3"><picture><source media="(max-width:700px)" srcset="img/ban/b1-m.webp" width="864" height="1080"><img src="img/ban/b1-d.webp" width="1600" height="647" alt="מה שהרב חלם – אנחנו זוכים להקים. ישיבת הרב שטרן זצוק&quot;ל תקום בזכותנו, כל תרומה מקרבת אותנו לקיום צוואתו. כ&quot;ה–כ&quot;ו טבת, 4–5.1. לתרומה ושותפות: 052-7714000" loading="lazy" decoding="async"></picture></a>
-      <a class="ban-sl js-donate" href="#contact" role="group" aria-roledescription="שקופית" aria-label="2 מתוך 3" aria-hidden="true" tabindex="-1"><picture><source media="(max-width:700px)" srcset="img/ban/b2-m.webp" width="864" height="1080"><img src="img/ban/b2-d.webp" width="1600" height="647" alt="הוא נתן לנו את הלב – עכשיו הזמן שלנו. כ־25 שנה האיר הרב את טירת הכרמל בתורה, בחסד ובאהבת ישראל. עכשיו מקימים יחד את הישיבה שעליה חלם. כ&quot;ה–כ&quot;ו טבת, 4–5.1. לתרומה ושותפות: 052-7714000" loading="lazy" decoding="async"></picture></a>
-      <a class="ban-sl js-donate" href="#contact" role="group" aria-roledescription="שקופית" aria-label="3 מתוך 3" aria-hidden="true" tabindex="-1"><picture><source media="(max-width:700px)" srcset="img/ban/b3-m.webp" width="864" height="1080"><img src="img/ban/b3-d.webp" width="1600" height="647" alt="ממשיכים להאיר – מקיימים את צוואתו. האור שהדליק הרב בטירת הכרמל לא כבה, הוא ממשיך בישיבה שתקום לזכרו. כ&quot;ה–כ&quot;ו טבת, 4–5.1. לתרומה ושותפות: 052-7714000" loading="lazy" decoding="async"></picture></a>
-    </div>
-    <div class="ban-ctl">
-      <button type="button" class="ban-pp" id="banPP" aria-label="עצירת החלפת הבאנרים"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
-      <div class="ban-dots" id="banDots"><button type="button" aria-label="באנר 1" aria-current="true"></button><button type="button" aria-label="באנר 2"></button><button type="button" aria-label="באנר 3"></button></div>
-    </div>
   </div>
 </section>
 
@@ -1060,7 +1046,7 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
 <script>
 /* ===== הגדרות האתר ===== */
 var CONFIG = {
-  DONATE_URL: 'https://www.matara.pro/nedarimplus/online/?S=hSMj',   /* Nedarim Plus (credit, Bit, standing order). Causematch chelev-chitim-26 was 404 on 23.12; when live: 'https://causematch.com/chelev-chitim-26?utm_source=tiferettiratcarmel&utm_medium=website&utm_campaign=lekayem-tzavaato' */            /* קישור לדף התרומה (נדרים פלוס / קוזמאץ' וכו') */
+  DONATE_URL: 'https://causematch.com/lekayem-tzavaato?utm_source=tiferettiratcarmel&utm_medium=website&utm_campaign=lekayem-tzavaato',   /* Causematch (from the kollel 23.12). Bit button = Nedarim Plus nedar.im/hSMj */
   EMAILJS_PUBLIC_KEY: 'nXGPCR9gAAJez983k',    /* EmailJS → Account → Public Key */
   EMAILJS_SERVICE_ID: 'service_cf3t1d8',    /* EmailJS → Email Services → Service ID */
   EMAILJS_TEMPLATE_ID: 'template_urc5elf',   /* EmailJS → Email Templates → Template ID */
@@ -1421,7 +1407,7 @@ document.addEventListener('dragstart',function(e){ if(e.target.tagName==='IMG') 
   function mini(){ return '<span class="nr-mini" aria-hidden="true"><img class="b" src="'+B+'" alt=""><img class="f" src="'+F+'" alt=""></span>'; }
   function ago(t){ if(!t) return ''; var m=Math.round((Date.now()-t)/60000); if(m<1) return 'עכשיו'; if(m<60) return 'לפני '+m+' דקות'; var h=Math.round(m/60); if(h<24) return h===1?'לפני שעה':'לפני '+h+' שעות'; var d=Math.round(h/24); return d===1?'אתמול':'לפני '+d+' ימים'; }
   function setCount(){ ['nsCount','nrCount','naCount'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.textContent=fmt(count); el.hidden=!count; } });
-    var g=document.getElementById('goalNer'); if(g) g.textContent=count?fmt(count)+' נרות הודלקו · להדלקת נר':'להדלקת נר לעילוי נשמת הרב';
+    var g=document.getElementById('goalNer'); if(g) g.textContent=count?fmt(count)+' נרות הודלקו · הדליקו נר וקחו קבלה לע"נ הרב':'הדליקו נר וקחו קבלה לע"נ הרב';
     var lab=count>1?'נרות הודלקו לעילוי נשמת הרב':count===1?'נר הודלק לעילוי נשמת הרב':loaded?'היו הראשונים להדליק נר לעילוי נשמת הרב':'הדלקת נר לעילוי נשמת הרב';
     document.getElementById('nsLabel').textContent=lab; var nl=document.getElementById('nrLabel'); if(nl) nl.textContent=lab; }
   function chip(x){ var li=document.createElement('li'), extra=[x.r,x.k?'קבלה: '+x.k:''].filter(Boolean).join(' · '); li.innerHTML=mini()+'<b></b>'+(extra?'<i></i>':''); li.querySelector('b').textContent=x.n||'בעילום שם'; if(extra) li.querySelector('i').textContent='· '+extra; return li; }
