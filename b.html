@@ -1087,6 +1087,11 @@ var CONFIG = {
     setPP(); tick();
   })();
 
+  /* ---------- click counter for donate / Bit buttons (numbers only, no personal data) ---------- */
+  function ping(b){ try{ if(CONFIG.CANDLES_URL) fetch(CONFIG.CANDLES_URL+'?kind=click&b='+b,{mode:'no-cors',cache:'no-store',keepalive:true}).catch(function(){}); }catch(_){} }
+  document.querySelectorAll('.js-donate').forEach(function(a){ a.addEventListener('click',function(){ ping(a.classList.contains('ban-sl')?'banner':'donate'); }); });
+  document.querySelectorAll('.btn.bit').forEach(function(a){ a.addEventListener('click',function(){ ping('bit'); }); });
+
   /* ---------- donate buttons ---------- */
   document.querySelectorAll('.js-donate').forEach(function(a){
     if(CONFIG.DONATE_URL){a.href=CONFIG.DONATE_URL; a.target='_blank'; a.rel='noopener';}
