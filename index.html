@@ -209,6 +209,27 @@ section.blk{padding-block:96px}
 .will-side p b{color:var(--gold-text)}
 @media (max-width:820px){.will{grid-template-columns:1fr;gap:40px}.will-photo{max-width:340px}}
 /* gallery */
+/* designer banners: crossfade loop, desktop + phone versions */
+.ban{padding-block:8px 56px}
+.ban-stage{display:grid;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px -24px rgba(21,20,19,.55);border:1px solid var(--line)}
+.ban-sl{grid-area:1/1;display:block;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.ban-sl.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+.ban-sl img{display:block;width:100%;height:auto}
+.ban-sl:focus-visible{outline:3px solid var(--gold-deep);outline-offset:-3px}
+.ban-ctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.ban-dots{display:flex;gap:8px}
+.ban-dots button{all:unset;width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer;box-shadow:inset 0 0 0 1px var(--gold-deep)}
+.ban-dots button[aria-current="true"]{background:var(--gold-deep);width:26px;border-radius:6px}
+.ban-dots button:focus-visible,.ban-pp:focus-visible{outline:3px solid var(--gold-deep);outline-offset:3px}
+.ban-pp{all:unset;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;cursor:pointer;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold-deep)}
+.ban-pp svg{fill:currentColor}.ban-pp .i-play{display:none}.ban-pp.paused .i-play{display:block}.ban-pp.paused .i-pause{display:none}
+@media (max-width:700px){.ban{padding-block:0 40px}.ban-stage{max-width:460px;margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.ban-sl,.ban-sl.on{transition:none}}
+/* Bit button beside the donate button */
+.don-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.will-side .don-row{justify-content:flex-start}
+.btn.bit{background:#fff;color:#0B2230;box-shadow:0 8px 24px -12px rgba(21,20,19,.45),inset 0 0 0 1.5px #22B8C8}
+.btn.bit:hover{box-shadow:0 12px 30px -12px rgba(21,20,19,.5),inset 0 0 0 2px #22B8C8}
 .gallery{display:flex;flex-direction:column;gap:16px}
 .g-row{display:flex;gap:16px}
 .gallery .g-row img{height:100%;object-fit:cover}
@@ -517,6 +538,12 @@ body.a11y-noanim .nr-strip{overflow-x:auto}
 
 /* hidden must win over display rules inside the candle dialogs */
 dialog.ner-dlg [hidden],dialog.ner-all [hidden],.ner-strip [hidden]{display:none!important}
+
+.nr-kab{border:0;margin:0;padding:0;min-width:0;display:grid;gap:6px}
+.nr-kab legend{padding:0;margin-bottom:6px;font-size:.92rem;font-weight:700;color:var(--gold-text)}
+.nr-kab legend small{font-weight:400;color:rgba(239,233,222,.68)}
+.nr-tk b{display:block;color:var(--gold-hi);font-size:1.05rem;margin-top:2px}
+.na-list li i.k{display:block}
 /*candle:css-end*/
 </style>
 <style>/* Torah font everywhere (approved 2026-12-17): Frank Ruhl Libre; headings 900 with a speckle mask like the banner */
@@ -622,7 +649,22 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
       <div><span>ימי המיזם</span><b>כ"ה–כ"ו טבת</b><small dir="ltr">4–5.1</small></div>
     </div>
     <a class="goal-ner" id="goalNer" href="#ner">להדלקת נר לעילוי נשמת הרב</a>
-    <a class="btn gold js-donate" href="#contact">שותפים בהגשמת הצוואה</a>
+    <div class="don-row"><a class="btn gold js-donate" href="#contact">שותפים בהגשמת הצוואה</a><a class="btn bit" href="https://nedar.im/hSMj" target="_blank" rel="noopener">תרומה בביט<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
+  </div>
+</section>
+
+<!-- ===== designer banners (loop) ===== -->
+<section class="ban" id="banners" aria-roledescription="קרוסלה" aria-label="באנרים של המיזם">
+  <div class="wrap">
+    <div class="ban-stage" id="banStage">
+      <a class="ban-sl js-donate on" href="#contact" role="group" aria-roledescription="שקופית" aria-label="1 מתוך 3"><picture><source media="(max-width:700px)" srcset="img/ban/b1-m.webp" width="864" height="1080"><img src="img/ban/b1-d.webp" width="1600" height="647" alt="מה שהרב חלם – אנחנו זוכים להקים. ישיבת הרב שטרן זצוק&quot;ל תקום בזכותנו, כל תרומה מקרבת אותנו לקיום צוואתו. כ&quot;ה–כ&quot;ו טבת, 4–5.1. לתרומה ושותפות: 052-7714000" loading="lazy" decoding="async"></picture></a>
+      <a class="ban-sl js-donate" href="#contact" role="group" aria-roledescription="שקופית" aria-label="2 מתוך 3" aria-hidden="true" tabindex="-1"><picture><source media="(max-width:700px)" srcset="img/ban/b2-m.webp" width="864" height="1080"><img src="img/ban/b2-d.webp" width="1600" height="647" alt="הוא נתן לנו את הלב – עכשיו הזמן שלנו. כ־25 שנה האיר הרב את טירת הכרמל בתורה, בחסד ובאהבת ישראל. עכשיו מקימים יחד את הישיבה שעליה חלם. כ&quot;ה–כ&quot;ו טבת, 4–5.1. לתרומה ושותפות: 052-7714000" loading="lazy" decoding="async"></picture></a>
+      <a class="ban-sl js-donate" href="#contact" role="group" aria-roledescription="שקופית" aria-label="3 מתוך 3" aria-hidden="true" tabindex="-1"><picture><source media="(max-width:700px)" srcset="img/ban/b3-m.webp" width="864" height="1080"><img src="img/ban/b3-d.webp" width="1600" height="647" alt="ממשיכים להאיר – מקיימים את צוואתו. האור שהדליק הרב בטירת הכרמל לא כבה, הוא ממשיך בישיבה שתקום לזכרו. כ&quot;ה–כ&quot;ו טבת, 4–5.1. לתרומה ושותפות: 052-7714000" loading="lazy" decoding="async"></picture></a>
+    </div>
+    <div class="ban-ctl">
+      <button type="button" class="ban-pp" id="banPP" aria-label="עצירת החלפת הבאנרים"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      <div class="ban-dots" id="banDots"><button type="button" aria-label="באנר 1" aria-current="true"></button><button type="button" aria-label="באנר 2"></button><button type="button" aria-label="באנר 3"></button></div>
+    </div>
   </div>
 </section>
 
@@ -668,7 +710,7 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
         <p>לאורך שנות הנהגתו נשא הרב בלבו שאיפה גדולה:<br>לראות ישיבה מפוארת של בחורים מצוינים בטירת כרמל.<br>לא היה זה רעיון חולף או תכנית לעתיד בלבד.<br>הישיבה הייתה קרובה ללבו, העסיקה אותו והייתה חלק בלתי נפרד מחזונו ומרצונו להעמיד דור נוסף של בני תורה.</p>
         <p>שוב ושוב היה הרב מדגיש את חשיבות הישיבה ואת הרצון לראות אותה קמה ומתבססת.<br>זה היה אחד החלומות הגדולים שהותיר אחריו,<br>רצון עמוק שהפך לצוואה ולמשימה שהפקיד בידינו.</p>
         <p>עתה, לאחר הסתלקותו, אנו מבקשים להמשיך את דרכו ולהגשים את משאלת לבו.<br><b>אנו יוצאים להקמת ישיבת הרב שטרן זצוק"ל</b> – ישיבה שתעמיד בחורים מצוינים, מקום של שקידה, צמיחה והתעלות בתורה, ברוחו ובדרכו של הרב.</p>
-        <div><a class="btn gold js-donate" href="#contact">שותפים בהגשמת הצוואה</a></div>
+        <div class="don-row"><a class="btn gold js-donate" href="#contact">שותפים בהגשמת הצוואה</a><a class="btn bit" href="https://nedar.im/hSMj" target="_blank" rel="noopener">תרומה בביט<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>
       </div>
     </div>
   </div>
@@ -793,7 +835,11 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
         <div class="nr-chips" role="group" aria-label="בקשות נפוצות">
           <button type="button" class="nr-chip" aria-pressed="false">לרפואה שלמה</button><button type="button" class="nr-chip" aria-pressed="false">לזיווג הגון</button><button type="button" class="nr-chip" aria-pressed="false">לפרנסה בשפע</button><button type="button" class="nr-chip" aria-pressed="false">לזרע של קיימא</button><button type="button" class="nr-chip" aria-pressed="false">להצלחת הילדים</button><button type="button" class="nr-chip" aria-pressed="false">לשלום בית</button>
         </div>
-        <label class="nr-check" for="nr-show"><input type="checkbox" id="nr-show"><span>להציג את הבקשה ברצועת הנרות<small class="nr-hint">בלי הסימון, הבקשה תגיע רק לכולל ולא תוצג באתר.</small></span></label>
+        <fieldset class="nr-kab"><legend>קבלה לעילוי נשמת הרב <small>(לא חובה)</small></legend>
+          <div class="nr-chips" role="group" aria-label="קבלות לבחירה"><button type="button" class="nr-chip nr-kchip" aria-pressed="false">ללמוד משנה אחת ביום</button><button type="button" class="nr-chip nr-kchip" aria-pressed="false">לומר 2 פרקי תהילים ביום</button><button type="button" class="nr-chip nr-kchip" aria-pressed="false">עלינו לשבח מתוך הכתב</button><button type="button" class="nr-chip nr-kchip" aria-pressed="false">להביא אדם אחד לשיעור תורה</button><button type="button" class="nr-chip nr-kchip" aria-pressed="false">לעשות מעשה חסד אחד בכל יום</button><button type="button" class="nr-chip nr-kother" aria-pressed="false" aria-controls="nrKown">קבלה אחרת…</button></div>
+          <label for="nr-kab" class="nr-kown" id="nrKown" hidden>הקבלה שלי<input type="text" id="nr-kab" maxlength="100" placeholder="למשל: להתפלל במניין"></label>
+        </fieldset>
+        <label class="nr-check" for="nr-show"><input type="checkbox" id="nr-show"><span>להציג את הבקשה והקבלה ברצועת הנרות<small class="nr-hint">בלי הסימון, הן יגיעו רק לכולל ולא יוצגו באתר.</small></span></label>
         <label class="nr-check" for="nr-anon"><input type="checkbox" id="nr-anon"><span>להדליק בעילום שם</span></label>
         <input type="text" id="nr-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;width:1px;height:1px;opacity:0">
         <button class="btn gold" type="submit">הדלקת נר</button>
@@ -802,6 +848,7 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
       <div class="nr-thanks" id="nrThanks" hidden>
         <p class="t1">הנר הודלק לעילוי נשמת הרב</p>
         <p id="nrThanksReq" hidden>הבקשה שלך התקבלה ותגיע לכולל.</p>
+        <p id="nrThanksKab" class="nr-tk" hidden>הקבלה נרשמה לעילוי נשמת הרב:<b id="nrThanksKabT"></b></p>
         
         <div class="nr-acts"><a class="nr-wa" id="nrWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>להזמין חברים להדליק</span></a></div>
         <p id="nrShared" hidden>תודה על השיתוף 🙏</p>
@@ -1017,7 +1064,7 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
 <script>
 /* ===== הגדרות: ממלאים כשהחשבונות של הכולל מוכנים ===== */
 var CONFIG = {
-  DONATE_URL: '',            /* קישור לדף התרומה (נדרים פלוס / קוזמאץ' וכו') */
+  DONATE_URL: 'https://causematch.com/chelev-chitim-26?utm_source=tiferettiratcarmel&utm_medium=website&utm_campaign=lekayem-tzavaato',            /* קישור לדף התרומה (נדרים פלוס / קוזמאץ' וכו') */
   EMAILJS_PUBLIC_KEY: 'nXGPCR9gAAJez983k',    /* EmailJS → Account → Public Key */
   EMAILJS_SERVICE_ID: 'service_cf3t1d8',    /* EmailJS → Email Services → Service ID */
   EMAILJS_TEMPLATE_ID: 'template_urc5elf',   /* EmailJS → Email Templates → Template ID */
@@ -1034,6 +1081,19 @@ var CONFIG = {
   /* ---------- toast ---------- */
   var tt;
   function toast(msg){var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show')},3200);}
+
+  /* ---------- designer banners: change every 6s, pause on hover/focus or with the button ---------- */
+  (function(){var st=$('banStage'); if(!st) return; var sl=[].slice.call(st.querySelectorAll('.ban-sl')), dots=[].slice.call(document.querySelectorAll('#banDots button')), pp=$('banPP'), i=0, user=!!reduce, hold=false, tm;
+    function go(n){ i=(n+sl.length)%sl.length; sl.forEach(function(s,k){var on=k===i; s.classList.toggle('on',on); if(on){s.removeAttribute('aria-hidden');s.removeAttribute('tabindex');}else{s.setAttribute('aria-hidden','true');s.setAttribute('tabindex','-1');}}); dots.forEach(function(d,k){ if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); }
+    function tick(){ clearTimeout(tm); if(!user&&!hold) tm=setTimeout(function(){go(i+1);tick();},6000); }
+    function setPP(){ pp.classList.toggle('paused',user); pp.setAttribute('aria-label',user?'הפעלת החלפת הבאנרים':'עצירת החלפת הבאנרים'); }
+    dots.forEach(function(d,k){ d.addEventListener('click',function(){go(k);tick();}); });
+    pp.addEventListener('click',function(){user=!user; setPP(); tick();});
+    st.addEventListener('mouseenter',function(){hold=true;tick();}); st.addEventListener('mouseleave',function(){hold=false;tick();});
+    st.addEventListener('focusin',function(){hold=true;tick();}); st.addEventListener('focusout',function(){hold=false;tick();});
+    document.addEventListener('visibilitychange',function(){hold=document.hidden;tick();});
+    setPP(); tick();
+  })();
 
   /* ---------- donate buttons ---------- */
   document.querySelectorAll('.js-donate').forEach(function(a){
@@ -1282,28 +1342,30 @@ document.addEventListener('dragstart',function(e){ if(e.target.tagName==='IMG') 
   var URL=(window.CONFIG&&CONFIG.CANDLES_URL)||'';
   var B='img/anim/candle-body.webp', F='img/anim/candle-flame.webp';
   var wall=document.getElementById('nrWall'); if(!wall) return;
-  var S=[], count=0, dlg=document.getElementById('nerDlg'), all=document.getElementById('nerAll');
+  var S=[], count=0, loaded=false;
+  try{ count=Number(localStorage.getItem('lkt_c'))||0; }catch(_){}
+  var dlg=document.getElementById('nerDlg'), all=document.getElementById('nerAll');
   function fmt(n){ return Number(n).toLocaleString('he-IL'); }
   function mini(){ return '<span class="nr-mini" aria-hidden="true"><img class="b" src="'+B+'" alt=""><img class="f" src="'+F+'" alt=""></span>'; }
   function ago(t){ if(!t) return ''; var m=Math.round((Date.now()-t)/60000); if(m<1) return 'עכשיו'; if(m<60) return 'לפני '+m+' דקות'; var h=Math.round(m/60); if(h<24) return h===1?'לפני שעה':'לפני '+h+' שעות'; var d=Math.round(h/24); return d===1?'אתמול':'לפני '+d+' ימים'; }
   function setCount(){ ['nsCount','nrCount','naCount'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.textContent=fmt(count); el.hidden=!count; } });
     var g=document.getElementById('goalNer'); if(g) g.textContent=count?fmt(count)+' נרות הודלקו · להדלקת נר':'להדלקת נר לעילוי נשמת הרב';
-    var lab=count>1?'נרות הודלקו לעילוי נשמת הרב':count===1?'נר הודלק לעילוי נשמת הרב':'היו הראשונים להדליק נר לעילוי נשמת הרב';
+    var lab=count>1?'נרות הודלקו לעילוי נשמת הרב':count===1?'נר הודלק לעילוי נשמת הרב':loaded?'היו הראשונים להדליק נר לעילוי נשמת הרב':'הדלקת נר לעילוי נשמת הרב';
     document.getElementById('nsLabel').textContent=lab; var nl=document.getElementById('nrLabel'); if(nl) nl.textContent=lab; }
-  function chip(x){ var li=document.createElement('li'); li.innerHTML=mini()+'<b></b>'+(x.r?'<i></i>':''); li.querySelector('b').textContent=x.n||'בעילום שם'; if(x.r) li.querySelector('i').textContent='· '+x.r; return li; }
+  function chip(x){ var li=document.createElement('li'), extra=[x.r,x.k?'קבלה: '+x.k:''].filter(Boolean).join(' · '); li.innerHTML=mini()+'<b></b>'+(extra?'<i></i>':''); li.querySelector('b').textContent=x.n||'בעילום שם'; if(extra) li.querySelector('i').textContent='· '+extra; return li; }
   function render(){ wall.innerHTML=''; var list=S.slice(0,40), moving=list.length>=10;
     wall.classList.toggle('still',!moving);   // a few candles: shown once, no movement
     (moving?[0,1]:[0]).forEach(function(k){ list.forEach(function(x){ var li=chip(x); if(k) li.setAttribute('aria-hidden','true'); wall.appendChild(li); }); }); }
-  function load(){ if(!URL) return; fetch(URL+'?kind=candles',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){ if(!d||!d.items) return; S=d.items; count=d.count||S.length; setCount(); render(); }).catch(function(){}); }
+  function load(){ if(!URL) return; fetch(URL+'?kind=candles',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){ if(!d||!d.items) return; S=d.items; count=d.count||S.length; loaded=true; try{ localStorage.setItem('lkt_c',String(count)); }catch(_){} setCount(); render(); }).catch(function(){}); }
   setCount(); load();
   /* visit counter: one small request per page view; u=1 only on the first visit of the day (no IP, no cookies) */
   try{ if(URL){ var day=new Date().toISOString().slice(0,10), first='0'; try{ if(localStorage.getItem('lkt_v')!==day){ localStorage.setItem('lkt_v',day); first='1'; } }catch(_){ first='1'; }
     fetch(URL+'?kind=visit&u='+first,{mode:'no-cors',cache:'no-store'}).catch(function(){}); } }catch(_){}
   var list=document.getElementById('naList'), q=document.getElementById('naQ');
   function fill(){ var t=q.value.trim(); list.innerHTML=''; var n=0;
-    S.forEach(function(x){ var name=x.n||'בעילום שם'; if(t && name.indexOf(t)<0 && (x.r||'').indexOf(t)<0) return; n++;
-      var li=document.createElement('li'); li.innerHTML=mini()+'<div><b></b>'+(x.r?'<i></i>':'')+'<small></small></div>';
-      li.querySelector('b').textContent=name; if(x.r) li.querySelector('i').textContent=x.r; li.querySelector('small').textContent=ago(x.t); list.appendChild(li); });
+    S.forEach(function(x){ var name=x.n||'בעילום שם'; if(t && name.indexOf(t)<0 && (x.r||'').indexOf(t)<0 && (x.k||'').indexOf(t)<0) return; n++;
+      var li=document.createElement('li'); li.innerHTML=mini()+'<div><b></b>'+(x.r?'<i></i>':'')+(x.k?'<i class="k"></i>':'')+'<small></small></div>';
+      li.querySelector('b').textContent=name; if(x.r) li.querySelector('i').textContent=x.r; if(x.k) li.querySelector('i.k').textContent='קבלה: '+x.k; li.querySelector('small').textContent=ago(x.t); list.appendChild(li); });
     if(!n){ var e=document.createElement('li'); e.style.cssText='grid-column:1/-1;background:none;border:0'; e.textContent=S.length?'לא נמצאו נרות בשם הזה.':'עוד לא הודלקו נרות. אפשר להיות הראשונים.'; list.appendChild(e); } }
   function openAll(){ fill(); if(all.showModal && !all.open) all.showModal(); }
   function openD(){ if(dlg.showModal && !dlg.open) dlg.showModal(); }
@@ -1317,21 +1379,25 @@ document.addEventListener('dragstart',function(e){ if(e.target.tagName==='IMG') 
   dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
   if(location.hash==='#ner') setTimeout(openD,700);
   var req=document.getElementById('nr-req'), nm=document.getElementById('nr-name'), anon=document.getElementById('nr-anon'), err=document.getElementById('nrErr');
-  [].forEach.call(document.querySelectorAll('.nr-chip'),function(c){c.addEventListener('click',function(){var t=c.textContent,cur=req.value.trim();
+  [].forEach.call(document.querySelectorAll('.nr-chip:not(.nr-kchip):not(.nr-kother)'),function(c){c.addEventListener('click',function(){var t=c.textContent,cur=req.value.trim();
     if(cur.indexOf(t)>=0){req.value=cur.replace(t,'').replace(/^[,\s]+|[,\s]+$/g,'').replace(/,\s*,/g,',');c.setAttribute('aria-pressed','false');}
     else{req.value=(cur?cur+', ':'')+t;c.setAttribute('aria-pressed','true');} req.value=req.value.slice(0,140);});});
+  var kab=document.getElementById('nr-kab'), kown=document.getElementById('nrKown'), kbs=[].slice.call(document.querySelectorAll('.nr-kchip')), kot=document.querySelector('.nr-kother'), kSel='';
+  function kPress(b){ kbs.concat([kot]).forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); }
+  kbs.forEach(function(b){ b.addEventListener('click',function(){ var on=b.getAttribute('aria-pressed')!=='true'; kSel=on?b.textContent:''; kPress(on?b:null); kown.hidden=true; }); });
+  kot.addEventListener('click',function(){ var on=kot.getAttribute('aria-pressed')!=='true'; kSel=''; kPress(on?kot:null); kown.hidden=!on; if(on) kab.focus(); });
   anon.addEventListener('change',function(){nm.disabled=anon.checked;});
   var last=0;
   document.getElementById('nrForm').addEventListener('submit',function(e){ e.preventDefault(); err.hidden=true;
     if(Date.now()-last<20000){ err.textContent='הנר כבר הודלק. אפשר להדליק נר נוסף בעוד כמה שניות.'; err.hidden=false; return; }
-    var n=anon.checked?'':nm.value.trim().slice(0,40), rq=req.value.trim().slice(0,140), show=document.getElementById('nr-show').checked;
+    var n=anon.checked?'':nm.value.trim().slice(0,40), rq=req.value.trim().slice(0,140), show=document.getElementById('nr-show').checked, kb=(kown.hidden?kSel:kab.value.trim()).slice(0,100);
     last=Date.now();
-    if(URL) fetch(URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({kind:'candle',name:n,req:rq,show:show?'yes':'no',company:document.getElementById('nr-hp').value})}).catch(function(){});
-    document.getElementById('nrBig').classList.add('lit'); count++; S.unshift({n:n,r:show?rq:'',t:Date.now()}); setCount(); render();
+    if(URL) fetch(URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({kind:'candle',name:n,req:rq,kab:kb,show:show?'yes':'no',company:document.getElementById('nr-hp').value})}).catch(function(){});
+    document.getElementById('nrBig').classList.add('lit'); count++; S.unshift({n:n,r:show?rq:'',k:show?kb:'',t:Date.now()}); setCount(); render();
     if(wall.firstChild){ wall.firstChild.classList.add('new'); }
     document.getElementById('nrWa').href='https://wa.me/?text='+encodeURIComponent('גם אני הדלקתי נר לעילוי נשמת הרב יחיאל מיכל שטרן זצ"ל 🕯️\nרוצים להדליק גם?\nhttps://tiferettiratcarmel.co.il/#ner');
     document.getElementById('nrWa').onclick=function(){document.getElementById('nrShared').hidden=false;};
-    document.getElementById('nrThanksReq').hidden=!rq; this.hidden=true; document.getElementById('nrThanks').hidden=false; });
+    document.getElementById('nrThanksReq').hidden=!rq; document.getElementById('nrThanksKabT').textContent=kb; document.getElementById('nrThanksKab').hidden=!kb; this.hidden=true; document.getElementById('nrThanks').hidden=false; });
 })();
 /*candle:js-end*/
 /*legal:js*/
