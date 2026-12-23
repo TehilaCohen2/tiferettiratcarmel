@@ -546,6 +546,8 @@ dialog.ner-dlg [hidden],dialog.ner-all [hidden],.ner-strip [hidden]{display:none
 .nr-kab legend small{font-weight:400;color:rgba(239,233,222,.68)}
 .nr-tk b{display:block;color:var(--gold-hi);font-size:1.05rem;margin-top:2px}
 .na-list li i.k{display:block}
+.nr-lbl{margin:0 0 -4px;font-size:.92rem;font-weight:700;color:var(--gold-text)}
+.nr-lbl small{font-weight:400;color:rgba(239,233,222,.68)}
 /*candle:css-end*/
 </style>
 <style>/* Torah font everywhere (approved 2026-12-17): Frank Ruhl Libre; headings 900 with a speckle mask like the banner */
@@ -833,8 +835,8 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
       <div class="nr-count" aria-live="polite"><b id="nrCount">0</b><span id="nrLabel">נרות הודלקו לעילוי נשמת הרב</span></div>
       <form class="nr-form" id="nrForm" novalidate>
         <label for="nr-name">שם המדליק<input type="text" id="nr-name" maxlength="40" autocomplete="name" placeholder="למשל: משפחת כהן"></label>
-        <label for="nr-req">בקשה או תפילה <small>(לא חובה)</small><textarea id="nr-req" maxlength="140" placeholder="למשל: לרפואת…, להצלחת הילדים, לזיווג הגון"></textarea></label>
-        <div class="nr-chips" role="group" aria-label="בקשות נפוצות">
+        <p class="nr-lbl" id="nrReqL">בקשה או תפילה <small>(לא חובה · אפשר לבחור כמה)</small></p><input type="hidden" id="nr-req">
+        <div class="nr-chips" role="group" aria-labelledby="nrReqL">
           <button type="button" class="nr-chip" aria-pressed="false">לרפואה שלמה</button><button type="button" class="nr-chip" aria-pressed="false">לזיווג הגון</button><button type="button" class="nr-chip" aria-pressed="false">לפרנסה בשפע</button><button type="button" class="nr-chip" aria-pressed="false">לזרע של קיימא</button><button type="button" class="nr-chip" aria-pressed="false">להצלחת הילדים</button><button type="button" class="nr-chip" aria-pressed="false">לשלום בית</button>
         </div>
         <fieldset class="nr-kab"><legend>קבלה לעילוי נשמת הרב <small>(לא חובה)</small></legend>
