@@ -528,8 +528,10 @@ body.a11y-noanim .nr-strip{overflow-x:auto}
 /* hidden must win over display rules inside the candle dialogs */
 dialog.ner-dlg [hidden],dialog.ner-all [hidden],.ner-strip [hidden]{display:none!important}
 
-.nr-kab{border:0;margin:0;padding:0;min-width:0;display:grid;gap:6px}
-.nr-kab legend{padding:0;margin-bottom:6px;font-size:.92rem;font-weight:700;color:var(--gold-text)}
+.nr-kab{margin:10px 0 2px;padding:12px 14px 14px;min-width:0;display:grid;gap:8px;border:1px solid rgba(201,161,63,.55);border-radius:12px;background:linear-gradient(180deg,rgba(201,161,63,.12),rgba(201,161,63,.04))}
+.nr-kab legend{padding:0 8px;margin-inline-start:-4px;font-size:.98rem;font-weight:800;color:var(--gold-hi)}
+.nr-kab .nr-chip{background:#1A1817;border-color:rgba(201,161,63,.4)}
+.nr-kab .nr-chip:hover,.nr-kab .nr-chip[aria-pressed="true"]{background:var(--gold);color:#151413;border-color:var(--gold)}
 .nr-kab legend small{font-weight:400;color:rgba(239,233,222,.68)}
 .nr-tk b{display:block;color:var(--gold-hi);font-size:1.05rem;margin-top:2px}
 .na-list li i.k{display:block}
