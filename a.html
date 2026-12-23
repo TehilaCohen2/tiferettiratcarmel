@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<!-- Google tag (gtag.js) — Google Ads AW-18634640205, added 23.12.2026 at the kollel's request -->
+<!-- Google tag (gtag.js) — Google Ads AW-18634640205, added 23.12.2026 at the kollel's request. Conversion "קליק יוצא" fires on donate/Bit click (see ping()) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18634640205"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -1096,7 +1096,7 @@ var CONFIG = {
   })();
 
   /* ---------- click counter for donate / Bit buttons (numbers only, no personal data) ---------- */
-  function ping(b){ try{ if(CONFIG.CANDLES_URL) fetch(CONFIG.CANDLES_URL+'?kind=click&b='+b,{mode:'no-cors',cache:'no-store',keepalive:true}).catch(function(){}); }catch(_){} }
+  function ping(b){ try{ if(window.gtag) gtag("event","conversion",{send_to:"AW-18634640205/iPeKCPGaldMdEM2W2LVF",event_label:b,transport_type:"beacon"}); }catch(_){} try{ if(CONFIG.CANDLES_URL) fetch(CONFIG.CANDLES_URL+'?kind=click&b='+b,{mode:'no-cors',cache:'no-store',keepalive:true}).catch(function(){}); }catch(_){} }
   document.querySelectorAll('.js-donate').forEach(function(a){ a.addEventListener('click',function(){ ping(a.classList.contains('ban-sl')?'banner':'donate'); }); });
   document.querySelectorAll('.btn.bit').forEach(function(a){ a.addEventListener('click',function(){ ping('bit'); }); });
 
