@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>מספרים בזמן אמת · לקיים צוואתו</title>
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Private live-numbers page for the campaign. Not linked from the site, noindex.
+   Opens with the stats key in the address: stats.html#<key> (kept in this browser afterwards). */
+:root{--bg:#151413;--card:#1F1D1B;--line:rgba(201,161,63,.28);--gold:#C9A13F;--gold-hi:#EED688;--cream:#EFE9DE;--mute:#B5AA98;--live:#5FD08A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Rubik,Arial,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(1.5rem,4.5vw,2.1rem);margin:0;color:var(--gold-hi)}
+.status{font-size:.9rem;color:var(--mute);display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 rgba(95,208,138,.6);animation:pulse 2s infinite}
+.dot.off{background:#C0563F;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(95,208,138,0)}100%{box-shadow:0 0 0 0 rgba(95,208,138,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card .lbl{color:var(--mute);font-size:.92rem}
+.card .num{font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:clamp(2.2rem,8vw,3.2rem);line-height:1.1;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.card .sub{color:var(--mute);font-size:.88rem}
+.card.main{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 20px;background:linear-gradient(160deg,#2A2418,#1F1D1B)}
+.card.main .num{font-size:clamp(3rem,13vw,4.6rem)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.grid .num{font-size:clamp(1.7rem,6vw,2.3rem)}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+h2{font-size:1.05rem;font-weight:700;color:var(--gold);margin:0 0 10px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px 10px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px;direction:ltr}
+.bar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:100%;background:var(--gold);border-radius:3px 3px 0 0;min-height:2px}
+.bar.now i{background:var(--gold-hi)}
+.bar b{font-weight:500;font-size:.66rem;color:var(--cream);margin-bottom:2px}
+.hrs{display:flex;gap:3px;direction:ltr;margin-top:6px}
+.hrs span{flex:1 1 0;min-width:0;text-align:center;font-size:.62rem;color:var(--mute)}
+.note{color:var(--mute);font-size:.85rem;margin-top:18px}
+.gate{max-width:420px;margin:12vh auto 0;text-align:center}
+.gate input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--cream);font:inherit;direction:ltr;text-align:center;margin:14px 0 10px}
+.gate button{padding:11px 26px;border-radius:999px;border:0;background:var(--gold);color:#151413;font:inherit;font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+.err{color:#F0A08C}
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite">
+  <p class="status">טוען…</p>
+</main>
+<script>
+(function(){
+  var URL='https://script.google.com/macros/s/AKfycbztQOFnXpbxypp_f8Tg1q0YRKzZkNjPX94EocLnZP7w7IZVv_Bu2SoKRb4twoeEg1ec/exec';
+  var app=document.getElementById('app'), timer=null, key='';
+  function store(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(_){} }
+  function read(k){ try{ return localStorage.getItem(k)||''; }catch(_){ return ''; } }
+  var h=decodeURIComponent(location.hash.slice(1));
+  if(h){ key=h; store('lkt_sk',h); history.replaceState(null,'',location.pathname); } else key=read('lkt_sk');
+  var n=function(x){ return (Number(x)||0).toLocaleString('he-IL'); };
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  function gate(msg){
+    app.innerHTML='<div class="gate"><h1>מספרים בזמן אמת</h1>'+(msg?'<p class="err">'+esc(msg)+'</p>':'<p>כדי לראות את המספרים צריך את מפתח הצפייה.</p>')+
+      '<form id="gf"><label for="gk" class="lbl">מפתח צפייה</label><input id="gk" autocomplete="off" required><button type="submit">כניסה</button></form></div>';
+    document.getElementById('gf').addEventListener('submit',function(e){ e.preventDefault(); key=document.getElementById('gk').value.trim(); store('lkt_sk',key); load(); });
+  }
+
+  function card(lbl,num,sub,cls){ return '<div class="card '+(cls||'')+'"><div><div class="lbl">'+lbl+'</div><div class="num">'+num+'</div></div>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div>'; }
+
+  function render(d){
+    var t=new Date(d.at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    var max=Math.max.apply(null,d.hours.map(function(x){return x.pv;}).concat([1]));
+    var bars='',hrs='';
+    d.hours.forEach(function(x,i){
+      var last=i===d.hours.length-1;
+      bars+='<div class="bar'+(last?' now':'')+'" title="'+x.h+':00 · '+x.uv+' גולשים, '+x.pv+' צפיות"><b>'+(x.pv||'')+'</b><i style="height:'+Math.round(x.pv/max*100)+'%"></i></div>';
+      hrs+='<span>'+(i%3===2||last?x.h:'')+'</span>';
+    });
+    app.innerHTML=
+      '<header><h1>לקיים צוואתו · מספרים בזמן אמת</h1><div class="status"><span class="dot" id="dot"></span><span id="st">עודכן ב־'+t+' · מתרענן כל דקה</span></div></header>'+
+      '<section class="hero">'+
+        card('גולשים מאז ההשקה',n(d.total.uv),n(d.total.pv)+' צפיות בסך הכול','main')+
+        card('בשעה הנוכחית',n(d.hour.uv),n(d.hour.pv)+' צפיות')+
+        card('ב־3 השעות האחרונות',n(d.last3.uv),n(d.last3.pv)+' צפיות')+
+      '</section>'+
+      '<section class="grid">'+
+        card('היום (מחצות)',n(d.today.uv),n(d.today.pv)+' צפיות')+
+        card('לחיצות "לתרום"',n(d.total.donate),'היום: '+n(d.today.donate))+
+        card('לחיצות ביט',n(d.total.bit),'היום: '+n(d.today.bit))+
+        card('ב־24 השעות האחרונות',n(d.last24.uv),n(d.last24.pv)+' צפיות')+
+        (d.candles!=null?card('נרות שהודלקו',n(d.candles),''):'')+
+      '</section>'+
+      '<h2>צפיות לפי שעה · 24 השעות האחרונות</h2>'+
+      '<div class="chart" role="img" aria-label="צפיות לפי שעה ב־24 השעות האחרונות"><div class="bars">'+bars+'</div><div class="hrs">'+hrs+'</div></div>'+
+      '<p class="note">"גולש" = מכשיר אחד ביום. "צפייה" = כל פתיחה של האתר. בלי שמות ובלי פרטים מזהים. העמודה הבהירה היא השעה הנוכחית.</p>';
+  }
+
+  function load(){
+    if(!key){ gate(''); return; }
+    fetch(URL+'?kind=stats&key='+encodeURIComponent(key)+'&t='+Date.now(),{cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d.error==='key'){ store('lkt_sk',null); key=''; gate('המפתח לא נכון.'); return; }
+        if(!d.total){ throw new Error('no data'); }
+        render(d); schedule();
+      })
+      .catch(function(){
+        var st=document.getElementById('st'), dot=document.getElementById('dot');
+        if(st){ st.textContent='אין חיבור כרגע, מנסה שוב…'; dot.className='dot off'; } else app.innerHTML='<p class="status err">לא הצלחתי לקרוא את המספרים. מנסה שוב בעוד דקה.</p>';
+        schedule();
+      });
+  }
+  function schedule(){ clearTimeout(timer); timer=setTimeout(function(){ if(document.visibilityState==='visible') load(); else schedule(); },60000); }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible' && key) load(); });
+  load();
+})();
+</script>
+</body>
+</html>
