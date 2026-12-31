@@ -239,23 +239,31 @@ section.blk{padding-block:96px}
 .will-side .don-row{justify-content:flex-start}
 .btn.bit{background:#fff;color:#0B2230;box-shadow:0 8px 24px -12px rgba(21,20,19,.45),inset 0 0 0 1.5px #22B8C8}
 .btn.bit:hover{box-shadow:0 12px 30px -12px rgba(21,20,19,.5),inset 0 0 0 2px #22B8C8}
-/* ===== booklet: the kollel's magazine about the Rav, flip view (2 pages on desktop, 1 on phone) ===== */
-#booklet{background:var(--bg-2)}
-.bk{position:relative;max-width:1060px;margin-inline:auto}
-.bk-stage{position:relative;display:flex;justify-content:center;gap:0;margin-inline:auto;width:min(100%,calc(2 * min(500px,(100vh - 230px) * .7071)));touch-action:pan-y}
-.bk-page{all:unset;box-sizing:border-box;position:relative;flex:0 1 50%;max-width:50%;aspect-ratio:210/297;background:#fff;cursor:zoom-in;box-shadow:0 18px 40px -22px rgba(21,20,19,.55)}
+/* ===== booklet: the kollel's magazine about the Rav, flip view with a real page turn (2 pages on desktop, 1 on phone) ===== */
+#booklet{background:var(--bg-2);overflow-x:clip}
+.bk{position:relative;max-width:1060px;margin-inline:auto;perspective:2200px}
+.bk-stage{position:relative;margin-inline:auto;width:min(100%,calc(2 * min(500px,(100vh - 230px) * .7071)));aspect-ratio:420/297;touch-action:pan-y;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.45,.1,.25,1)}
+.bk-stage.cv-front{transform:translateX(25%)}
+.bk-stage.cv-back{transform:translateX(-25%)}
+.bk-page{all:unset;box-sizing:border-box;position:absolute;top:0;bottom:0;width:50%;background:#fff;cursor:zoom-in;box-shadow:0 18px 40px -22px rgba(21,20,19,.55)}
 .bk-page img{display:block;width:100%;height:100%;object-fit:cover}
 .bk-page:focus-visible{outline:3px solid var(--gold);outline-offset:3px;z-index:2}
 .bk-page[hidden]{display:none}
-.bk-stage .bk-page:first-child:not(:only-of-type){box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.35),0 18px 40px -22px rgba(21,20,19,.55)}
-.bk-stage.two .bk-page:nth-child(1)::after,.bk-stage.two .bk-page:nth-child(2)::after{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none}
-.bk-stage.two .bk-page:nth-child(1)::after{left:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0))}
-.bk-stage.two .bk-page:nth-child(2)::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.22),rgba(0,0,0,0))}
-.bk-stage.fwd{animation:bkFwd .45s cubic-bezier(.3,.7,.3,1)}
-.bk-stage.back{animation:bkBack .45s cubic-bezier(.3,.7,.3,1)}
-@keyframes bkFwd{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
-@keyframes bkBack{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
-.bk-arr{all:unset;box-sizing:border-box;position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--ink);color:var(--gold-hi);box-shadow:0 8px 22px -10px rgba(21,20,19,.6),inset 0 0 0 1.5px rgba(201,161,63,.6);z-index:3;transition:transform .2s,opacity .2s}
+#bkR{right:0}#bkL{left:0}
+#bkR::after,#bkL::after{content:"";position:absolute;top:0;bottom:0;width:30px;pointer-events:none}
+#bkR::after{right:auto;left:0;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0))}
+#bkL::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.2),rgba(0,0,0,0))}
+.bk-leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;z-index:5;pointer-events:none;transition:transform .75s cubic-bezier(.45,.08,.3,1)}
+.bk-leaf.l{left:0;transform-origin:100% 50%}
+.bk-leaf.r{right:0;transform-origin:0 50%}
+.bk-leaf .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#F5EFE3;overflow:hidden;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.bk-leaf .fc img{display:block;width:100%;height:100%;object-fit:cover}
+.bk-leaf .bc{transform:rotateY(180deg)}
+.bk-leaf .fc::after{content:"";position:absolute;inset:0;opacity:0;animation:bkShade .75s ease-in-out}
+.bk-leaf.l .ff::after,.bk-leaf.r .bc::after{background:linear-gradient(270deg,rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
+.bk-leaf.r .ff::after,.bk-leaf.l .bc::after{background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
+@keyframes bkShade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+.bk-arr{all:unset;box-sizing:border-box;position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--ink);color:var(--gold-hi);box-shadow:0 8px 22px -10px rgba(21,20,19,.6),inset 0 0 0 1.5px rgba(201,161,63,.6);z-index:6;transition:transform .2s,opacity .2s}
 .bk-arr:hover{transform:translateY(-50%) scale(1.08)}
 .bk-arr:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .bk-arr[disabled]{opacity:.3;cursor:default;transform:translateY(-50%)}
@@ -265,8 +273,10 @@ section.blk{padding-block:96px}
 .bk-meta b{color:var(--ink);font-weight:800}
 @media (max-width:1180px){.bk-stage{width:min(100% - 140px,calc(2 * min(500px,(100vh - 230px) * .7071)))}}
 @media (max-width:759px){
-  .bk-stage{width:min(100% - 20px,440px)}
-  .bk-page{flex-basis:100%;max-width:100%}
+  .bk-stage{width:min(100% - 20px,440px);aspect-ratio:210/297}
+  .bk-stage.cv-front,.bk-stage.cv-back{transform:none}
+  .bk-page,.bk-leaf{width:100%}
+  #bkL::after{display:none}
   .bk-arr{width:44px;height:44px;background:rgba(21,20,19,.66);color:#fff}
   .bk-prev{right:-6px}.bk-next{left:-6px}
 }
@@ -278,7 +288,7 @@ dialog.bk-dlg::backdrop{background:rgba(21,20,19,.94)}
 .bk-dlg-bar button{all:unset;box-sizing:border-box;min-width:42px;height:42px;padding:0 12px;border-radius:999px;display:grid;place-items:center;cursor:pointer;color:var(--gold-hi);font-weight:700;box-shadow:inset 0 0 0 1.5px rgba(201,161,63,.6)}
 .bk-dlg-bar button:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px}
 .bk-dlg-nav{display:flex;align-items:center;gap:10px}
-@media (prefers-reduced-motion:reduce){.bk-stage.fwd,.bk-stage.back{animation:none}.bk-arr{transition:none}}
+@media (prefers-reduced-motion:reduce){.bk-stage,.bk-leaf,.bk-arr{transition:none}.bk-leaf .fc::after{animation:none}}
 /* ===== reels: testimony videos, one after another; a click on the video opens the donation page ===== */
 #reels{background:var(--bg-2)}
 .rl-band{position:relative;overflow:hidden}
@@ -833,12 +843,12 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
     </div>
     <div class="bk reveal" id="bk" role="region" aria-roledescription="חוברת" aria-label="החוברת לזכר הרב">
       <button type="button" class="bk-arr bk-prev" id="bkPrev" aria-label="העמוד הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7-1.6-1.6L12.8 12 7.4 6.6z"/></svg></button>
-      <div class="bk-stage" id="bkStage">
-        <button type="button" class="bk-page" id="bkA"><img src="media/booklet/p01.webp" width="991" height="1401" alt="" loading="lazy" decoding="async"></button>
-        <button type="button" class="bk-page" id="bkB" hidden><img src="media/booklet/p02.webp" width="991" height="1401" alt="" loading="lazy" decoding="async"></button>
+      <div class="bk-stage cv-front" id="bkStage">
+        <button type="button" class="bk-page" id="bkR" hidden><img src="media/booklet/p02.webp" width="991" height="1401" alt="" loading="lazy" decoding="async"></button>
+        <button type="button" class="bk-page" id="bkL"><img src="media/booklet/p01.webp" width="991" height="1401" alt="" loading="lazy" decoding="async"></button>
       </div>
       <button type="button" class="bk-arr bk-next" id="bkNext" aria-label="העמוד הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l1.6 1.6L11.2 12l5.4 5.4L15 19l-7-7z"/></svg></button>
-      <p class="bk-meta"><span id="bkNum" aria-live="polite"></span><span>לחיצה על עמוד מגדילה אותו לקריאה</span></p>
+      <p class="bk-meta"><span id="bkNum" aria-live="polite"></span></p>
     </div>
   </div>
 </section>
@@ -1235,48 +1245,67 @@ var CONFIG = {
     setPP(); tick();
   })();
 
-  /* ---------- booklet: spreads on wide screens (cover and back alone), single pages on phones; RTL: next = left ---------- */
+  /* ---------- booklet: real page turn. Desktop: two slots (R = even page, L = odd page; front cover alone in L, back cover alone in R).
+     Phone: one page. RTL book: "next" turns the left page over to the right. ---------- */
   (function(){
     var stage=$('bkStage'); if(!stage) return;
-    var N=20, A=$('bkA'), B=$('bkB'), prev=$('bkPrev'), next=$('bkNext'), num=$('bkNum'), pos=1;
-    var mq=window.matchMedia('(min-width:760px)');
+    var N=20, R=$('bkR'), L=$('bkL'), prev=$('bkPrev'), next=$('bkNext'), num=$('bkNum'), pos=1, busy=false;
+    var mq=window.matchMedia('(min-width:760px)'), reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function src(p){ return 'media/booklet/p'+(p<10?'0':'')+p+'.webp'; }
     function two(){ return mq.matches; }
-    function view(p){ // pages shown when the first page is p
-      if(!two()) return [p];
-      if(p<=1) return [1]; if(p>=N) return [N];
-      var s=p%2===0?p:p-1; return s+1<N?[s,s+1]:[s];
-    }
-    function alt(p){ return 'עמוד '+p+' מתוך '+N+' בחוברת לזכר הרב. לחיצה להגדלה'; }
-    function set(btn,p){ var im=btn.querySelector('img'); if(!p){ btn.hidden=true; return; } btn.hidden=false; im.removeAttribute('loading'); im.src=src(p); btn.dataset.p=p; btn.setAttribute('aria-label',alt(p)); }
+    function key(p){ if(!two()) return Math.max(1,Math.min(N,p)); if(p<=1) return 1; if(p>=N) return N; return p%2?p-1:p; }
+    function spread(k){ if(!two()) return {L:k}; if(k<=1) return {L:1}; if(k>=N) return {R:N}; return {R:k,L:k+1}; }
+    function nextKey(d){ var k=key(pos); if(!two()){ var q=k+d; return q<1||q>N?null:q; }
+      if(d>0){ if(k>=N) return null; return k<=1?2:(k+2>=N?N:k+2); } if(k<=1) return null; return k-2<=1?1:k-2; }
+    function fill(btn,p){ if(!p){ btn.hidden=true; btn.removeAttribute('data-p'); return; } btn.hidden=false; var im=btn.querySelector('img'); im.removeAttribute('loading'); if(im.getAttribute('src')!==src(p)) im.src=src(p); btn.dataset.p=p; btn.setAttribute('aria-label','עמוד '+p+' מתוך '+N+' בחוברת לזכר הרב. לחיצה להגדלה'); }
+    function cover(s){ stage.classList.toggle('cv-front',two()&&!s.R); stage.classList.toggle('cv-back',two()&&!s.L); }
     function preload(ps){ ps.forEach(function(p){ if(p>=1&&p<=N){ var i=new Image(); i.src=src(p); } }); }
-    function render(dir){
-      var v=view(pos); pos=v[0];
-      set(A,v[0]); set(B,v[1]||0);
-      stage.classList.toggle('two',v.length===2);
-      num.innerHTML=v.length===2?'עמודים <b>'+v[0]+'–'+v[1]+'</b> מתוך '+N:'עמוד <b>'+v[0]+'</b> מתוך '+N;
-      prev.disabled=pos<=1; next.disabled=v[v.length-1]>=N;
-      if(dir){ stage.classList.remove('fwd','back'); void stage.offsetWidth; stage.classList.add(dir>0?'fwd':'back'); }
-      var last=v[v.length-1]; preload([last+1,last+2,pos-1,pos-2]);
+    function render(){
+      pos=key(pos); var s=spread(pos);
+      fill(R,two()?s.R:0); fill(L,s.L); cover(s);
+      var ps=[s.R,s.L].filter(Boolean).sort(function(a,b){return a-b;});
+      num.innerHTML=ps.length===2?'עמודים <b>'+ps[0]+'–'+ps[1]+'</b> מתוך '+N:'עמוד <b>'+ps[0]+'</b> מתוך '+N;
+      prev.disabled=nextKey(-1)===null; next.disabled=nextKey(1)===null;
+      var hi=ps[ps.length-1]; preload([hi+1,hi+2,hi+3,ps[0]-1,ps[0]-2]);
     }
-    function step(d){ var v=view(pos); var p=d>0?v[v.length-1]+1:pos-1; if(p<1||p>N) return; pos=p; render(d); }
-    prev.addEventListener('click',function(){ step(-1); });
-    next.addEventListener('click',function(){ step(1); });
-    $('bk').addEventListener('keydown',function(e){ if(e.target.closest('.bk-arr')||e.target.closest('.bk-page')){ if(e.key==='ArrowLeft'){ step(1); e.preventDefault(); } if(e.key==='ArrowRight'){ step(-1); e.preventDefault(); } } });
+    function face(cls,p){ var f=document.createElement('div'); f.className='fc '+cls; if(p){ var im=document.createElement('img'); im.src=src(p); im.alt=''; f.appendChild(im); } return f; }
+    function turn(d){
+      if(busy) return; var nk=nextKey(d); if(nk===null) return;
+      var cur=spread(key(pos)), nxt=spread(nk);
+      if(reduce){ pos=nk; render(); return; }
+      busy=true;
+      var leaf=document.createElement('div'), from, to;
+      if(two()){
+        if(d>0){ leaf.className='bk-leaf l'; leaf.appendChild(face('ff',cur.L)); leaf.appendChild(face('bc',nxt.R)); fill(R,cur.R); fill(L,nxt.L); from=0; to=180; }
+        else { leaf.className='bk-leaf r'; leaf.appendChild(face('ff',cur.R)); leaf.appendChild(face('bc',nxt.L)); fill(L,cur.L); fill(R,nxt.R); from=0; to=-180; }
+        cover(nxt);
+      } else {
+        leaf.className='bk-leaf l';
+        if(d>0){ leaf.appendChild(face('ff',cur.L)); leaf.appendChild(face('bc',0)); fill(L,nxt.L); from=0; to=180; }
+        else { leaf.appendChild(face('ff',nxt.L)); leaf.appendChild(face('bc',0)); from=180; to=0; }
+      }
+      leaf.style.transform='rotateY('+from+'deg)'; stage.appendChild(leaf);
+      void leaf.offsetWidth; leaf.style.transform='rotateY('+to+'deg)';
+      var done=false; function end(){ if(done) return; done=true; pos=nk; render(); leaf.remove(); busy=false; }
+      leaf.addEventListener('transitionend',end); setTimeout(end,900);
+    }
+    prev.addEventListener('click',function(){ turn(-1); });
+    next.addEventListener('click',function(){ turn(1); });
+    $('bk').addEventListener('keydown',function(e){ if(e.target.closest('.bk-arr')||e.target.closest('.bk-page')){ if(e.key==='ArrowLeft'){ turn(1); e.preventDefault(); } if(e.key==='ArrowRight'){ turn(-1); e.preventDefault(); } } });
     var x0=null; stage.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
-    stage.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>45){ step(dx>0?1:-1); } });
-    (mq.addEventListener?mq.addEventListener('change',function(){ render(0); }):mq.addListener(function(){ render(0); }));
+    stage.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>45) turn(dx>0?1:-1); });
+    (mq.addEventListener?mq.addEventListener('change',render):mq.addListener(render));
     // reading view
-    var dlg=$('bkDlg'), dimg=$('bkDImg'), dnum=$('bkDNum'), din=$('bkDIn'), dp=1, opener=null;
+    var dlg=$('bkDlg'), dimg=$('bkDImg'), dnum=$('bkDNum'), din=$('bkDIn'), dp=1;
     function show(p){ dp=Math.max(1,Math.min(N,p)); dimg.src=src(dp); dimg.alt='עמוד '+dp+' מתוך '+N+' בחוברת לזכר הרב'; dnum.textContent='עמוד '+dp+' מתוך '+N; din.scrollTop=0; preload([dp+1,dp-1]); }
-    [A,B].forEach(function(b){ b.addEventListener('click',function(){ opener=b; show(+b.dataset.p); if(dlg.showModal) dlg.showModal(); }); });
+    [R,L].forEach(function(b){ b.addEventListener('click',function(){ if(busy) return; show(+b.dataset.p); if(dlg.showModal) dlg.showModal(); }); });
     $('bkDPrev').addEventListener('click',function(){ show(dp-1); });
     $('bkDNext').addEventListener('click',function(){ show(dp+1); });
     $('bkDClose').addEventListener('click',function(){ dlg.close(); });
     dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
     dlg.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft') show(dp+1); if(e.key==='ArrowRight') show(dp-1); });
-    dlg.addEventListener('close',function(){ pos=dp; render(0); if(opener) (A.dataset.p==dp?A:B.dataset.p==dp?B:A).focus(); });
-    render(0);
+    dlg.addEventListener('close',function(){ pos=dp; render(); var t=(L.dataset.p==dp?L:R.dataset.p==dp?R:L); if(!t.hidden) t.focus(); });
+    render();
   })();
 
   /* ---------- reels: one after another, muted until the sound button; plays only while on screen ---------- */
