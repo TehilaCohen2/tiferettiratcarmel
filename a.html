@@ -238,6 +238,46 @@ section.blk{padding-block:96px}
 .will-side .don-row{justify-content:flex-start}
 .btn.bit{background:#fff;color:#0B2230;box-shadow:0 8px 24px -12px rgba(21,20,19,.45),inset 0 0 0 1.5px #22B8C8}
 .btn.bit:hover{box-shadow:0 12px 30px -12px rgba(21,20,19,.5),inset 0 0 0 2px #22B8C8}
+/* ===== booklet: the kollel's magazine about the Rav, flip view (2 pages on desktop, 1 on phone) ===== */
+#booklet{background:var(--bg-2)}
+.bk{position:relative;max-width:1060px;margin-inline:auto}
+.bk-stage{position:relative;display:flex;justify-content:center;gap:0;margin-inline:auto;width:min(100%,calc(2 * min(500px,(100vh - 230px) * .7071)));touch-action:pan-y}
+.bk-page{all:unset;box-sizing:border-box;position:relative;flex:0 1 50%;max-width:50%;aspect-ratio:210/297;background:#fff;cursor:zoom-in;box-shadow:0 18px 40px -22px rgba(21,20,19,.55)}
+.bk-page img{display:block;width:100%;height:100%;object-fit:cover}
+.bk-page:focus-visible{outline:3px solid var(--gold);outline-offset:3px;z-index:2}
+.bk-page[hidden]{display:none}
+.bk-stage .bk-page:first-child:not(:only-of-type){box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.35),0 18px 40px -22px rgba(21,20,19,.55)}
+.bk-stage.two .bk-page:nth-child(1)::after,.bk-stage.two .bk-page:nth-child(2)::after{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none}
+.bk-stage.two .bk-page:nth-child(1)::after{left:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0))}
+.bk-stage.two .bk-page:nth-child(2)::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.22),rgba(0,0,0,0))}
+.bk-stage.fwd{animation:bkFwd .45s cubic-bezier(.3,.7,.3,1)}
+.bk-stage.back{animation:bkBack .45s cubic-bezier(.3,.7,.3,1)}
+@keyframes bkFwd{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes bkBack{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.bk-arr{all:unset;box-sizing:border-box;position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--ink);color:var(--gold-hi);box-shadow:0 8px 22px -10px rgba(21,20,19,.6),inset 0 0 0 1.5px rgba(201,161,63,.6);z-index:3;transition:transform .2s,opacity .2s}
+.bk-arr:hover{transform:translateY(-50%) scale(1.08)}
+.bk-arr:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bk-arr[disabled]{opacity:.3;cursor:default;transform:translateY(-50%)}
+.bk-arr svg{width:26px;height:26px;fill:currentColor}
+.bk-prev{right:0}.bk-next{left:0}
+.bk-meta{display:flex;justify-content:center;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:18px;color:var(--text-soft);font-size:.95rem}
+.bk-meta b{color:var(--ink);font-weight:800}
+@media (max-width:1180px){.bk-stage{width:min(100% - 140px,calc(2 * min(500px,(100vh - 230px) * .7071)))}}
+@media (max-width:759px){
+  .bk-stage{width:min(100% - 20px,440px)}
+  .bk-page{flex-basis:100%;max-width:100%}
+  .bk-arr{width:44px;height:44px;background:rgba(21,20,19,.66);color:#fff}
+  .bk-prev{right:-6px}.bk-next{left:-6px}
+}
+dialog.bk-dlg{border:0;padding:0;margin:auto;width:min(100vw,1000px);max-width:100vw;height:100dvh;max-height:100dvh;background:transparent;overflow:hidden}
+dialog.bk-dlg::backdrop{background:rgba(21,20,19,.94)}
+.bk-dlg-in{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:56px max(10px,env(safe-area-inset-right,0px)) 24px max(10px,env(safe-area-inset-left,0px));box-sizing:border-box}
+.bk-dlg-in img{display:block;width:100%;height:auto;margin:0 auto;background:#fff}
+.bk-dlg-bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px max(10px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px));background:rgba(21,20,19,.85);color:var(--bg);z-index:2}
+.bk-dlg-bar button{all:unset;box-sizing:border-box;min-width:42px;height:42px;padding:0 12px;border-radius:999px;display:grid;place-items:center;cursor:pointer;color:var(--gold-hi);font-weight:700;box-shadow:inset 0 0 0 1.5px rgba(201,161,63,.6)}
+.bk-dlg-bar button:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px}
+.bk-dlg-nav{display:flex;align-items:center;gap:10px}
+@media (prefers-reduced-motion:reduce){.bk-stage.fwd,.bk-stage.back{animation:none}.bk-arr{transition:none}}
 /* ===== reels: testimony videos, one after another; a click on the video opens the donation page ===== */
 #reels{background:var(--bg-2)}
 .rl-band{position:relative;overflow:hidden}
@@ -790,6 +830,27 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
   </div>
 </section>
 
+<!-- ===== booklet: the kollel's printed magazine about the Rav (31.12), flip view ===== -->
+<section class="blk" id="booklet" aria-labelledby="bkT">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">החוברת לזכר הרב</span>
+      <h2 id="bkT">חייו, <span class="foil">פעלו וצוואתו</span></h2>
+      <p class="tag">מגזין מיוחד לזכרו של מו"ר הגאון רבי יחיאל מיכל שטרן זצוק"ל</p>
+      <svg class="orn"><use href="#orn"/></svg>
+    </div>
+    <div class="bk reveal" id="bk" role="region" aria-roledescription="חוברת" aria-label="החוברת לזכר הרב">
+      <button type="button" class="bk-arr bk-prev" id="bkPrev" aria-label="העמוד הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7-1.6-1.6L12.8 12 7.4 6.6z"/></svg></button>
+      <div class="bk-stage" id="bkStage">
+        <button type="button" class="bk-page" id="bkA"><img src="media/booklet/p01.webp" width="991" height="1401" alt="" loading="lazy" decoding="async"></button>
+        <button type="button" class="bk-page" id="bkB" hidden><img src="media/booklet/p02.webp" width="991" height="1401" alt="" loading="lazy" decoding="async"></button>
+      </div>
+      <button type="button" class="bk-arr bk-next" id="bkNext" aria-label="העמוד הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l1.6 1.6L11.2 12l5.4 5.4L15 19l-7-7z"/></svg></button>
+      <p class="bk-meta"><span id="bkNum" aria-live="polite"></span><span>לחיצה על עמוד מגדילה אותו לקריאה</span></p>
+    </div>
+  </div>
+</section>
+
 <!-- ===== gallery ===== -->
 <section class="blk" id="gallery">
   <div class="wrap">
@@ -1123,6 +1184,17 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
 <!--/legal-->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<dialog class="bk-dlg" id="bkDlg" aria-label="עמוד מהחוברת לזכר הרב">
+  <div class="bk-dlg-bar">
+    <div class="bk-dlg-nav">
+      <button type="button" id="bkDPrev" aria-label="העמוד הקודם">→</button>
+      <span id="bkDNum"></span>
+      <button type="button" id="bkDNext" aria-label="העמוד הבא">←</button>
+    </div>
+    <button type="button" id="bkDClose" aria-label="סגירה">✕</button>
+  </div>
+  <div class="bk-dlg-in" id="bkDIn"><img id="bkDImg" alt="" width="991" height="1401"></div>
+</dialog>
 <dialog class="lb" id="lb" aria-label="תמונה מוגדלת">
   <div class="lb-in">
     <div class="ph-img" id="lbImg"></div>
@@ -1169,6 +1241,50 @@ var CONFIG = {
     st.addEventListener('focusin',function(){hold=true;tick();}); st.addEventListener('focusout',function(){hold=false;tick();});
     document.addEventListener('visibilitychange',function(){hold=document.hidden;tick();});
     setPP(); tick();
+  })();
+
+  /* ---------- booklet: spreads on wide screens (cover and back alone), single pages on phones; RTL: next = left ---------- */
+  (function(){
+    var stage=$('bkStage'); if(!stage) return;
+    var N=20, A=$('bkA'), B=$('bkB'), prev=$('bkPrev'), next=$('bkNext'), num=$('bkNum'), pos=1;
+    var mq=window.matchMedia('(min-width:760px)');
+    function src(p){ return 'media/booklet/p'+(p<10?'0':'')+p+'.webp'; }
+    function two(){ return mq.matches; }
+    function view(p){ // pages shown when the first page is p
+      if(!two()) return [p];
+      if(p<=1) return [1]; if(p>=N) return [N];
+      var s=p%2===0?p:p-1; return s+1<N?[s,s+1]:[s];
+    }
+    function alt(p){ return 'עמוד '+p+' מתוך '+N+' בחוברת לזכר הרב. לחיצה להגדלה'; }
+    function set(btn,p){ var im=btn.querySelector('img'); if(!p){ btn.hidden=true; return; } btn.hidden=false; im.removeAttribute('loading'); im.src=src(p); btn.dataset.p=p; btn.setAttribute('aria-label',alt(p)); }
+    function preload(ps){ ps.forEach(function(p){ if(p>=1&&p<=N){ var i=new Image(); i.src=src(p); } }); }
+    function render(dir){
+      var v=view(pos); pos=v[0];
+      set(A,v[0]); set(B,v[1]||0);
+      stage.classList.toggle('two',v.length===2);
+      num.innerHTML=v.length===2?'עמודים <b>'+v[0]+'–'+v[1]+'</b> מתוך '+N:'עמוד <b>'+v[0]+'</b> מתוך '+N;
+      prev.disabled=pos<=1; next.disabled=v[v.length-1]>=N;
+      if(dir){ stage.classList.remove('fwd','back'); void stage.offsetWidth; stage.classList.add(dir>0?'fwd':'back'); }
+      var last=v[v.length-1]; preload([last+1,last+2,pos-1,pos-2]);
+    }
+    function step(d){ var v=view(pos); var p=d>0?v[v.length-1]+1:pos-1; if(p<1||p>N) return; pos=p; render(d); }
+    prev.addEventListener('click',function(){ step(-1); });
+    next.addEventListener('click',function(){ step(1); });
+    $('bk').addEventListener('keydown',function(e){ if(e.target.closest('.bk-arr')||e.target.closest('.bk-page')){ if(e.key==='ArrowLeft'){ step(1); e.preventDefault(); } if(e.key==='ArrowRight'){ step(-1); e.preventDefault(); } } });
+    var x0=null; stage.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+    stage.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>45){ step(dx>0?1:-1); } });
+    (mq.addEventListener?mq.addEventListener('change',function(){ render(0); }):mq.addListener(function(){ render(0); }));
+    // reading view
+    var dlg=$('bkDlg'), dimg=$('bkDImg'), dnum=$('bkDNum'), din=$('bkDIn'), dp=1, opener=null;
+    function show(p){ dp=Math.max(1,Math.min(N,p)); dimg.src=src(dp); dimg.alt='עמוד '+dp+' מתוך '+N+' בחוברת לזכר הרב'; dnum.textContent='עמוד '+dp+' מתוך '+N; din.scrollTop=0; preload([dp+1,dp-1]); }
+    [A,B].forEach(function(b){ b.addEventListener('click',function(){ opener=b; show(+b.dataset.p); if(dlg.showModal) dlg.showModal(); }); });
+    $('bkDPrev').addEventListener('click',function(){ show(dp-1); });
+    $('bkDNext').addEventListener('click',function(){ show(dp+1); });
+    $('bkDClose').addEventListener('click',function(){ dlg.close(); });
+    dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+    dlg.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft') show(dp+1); if(e.key==='ArrowRight') show(dp-1); });
+    dlg.addEventListener('close',function(){ pos=dp; render(0); if(opener) (A.dataset.p==dp?A:B.dataset.p==dp?B:A).focus(); });
+    render(0);
   })();
 
   /* ---------- reels: one after another, muted until the sound button; plays only while on screen ---------- */
