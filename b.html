@@ -1320,8 +1320,12 @@ var CONFIG = {
     function setBtn(){ var p=userPaused||!inView; playBtn.classList.toggle('paused',userPaused); playBtn.setAttribute('aria-label',userPaused?'הפעלת הסרטונים':'השהיית הסרטונים'); }
     function marks(){ bars.forEach(function(b,k){ b.style.width=k<i?'100%':(k>i?'0':b.style.width); }); }
     var band=$('rlBand');
-    function load(k){ i=(k+N)%N; v.poster='media/reels/reel-'+(i+1)+'.webp'; if(band) band.style.setProperty('--rl-bg','url(media/reels/reel-'+(i+1)+'.webp)'); v.src=src(i); loaded=true; bars[i].style.width='0'; marks(); }
-    function go(){ if(userPaused||!inView) return; if(!loaded) load(i); var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+    function load(k){ tries=0; i=(k+N)%N; v.poster='media/reels/reel-'+(i+1)+'.webp'; if(band) band.style.setProperty('--rl-bg','url(media/reels/reel-'+(i+1)+'.webp)'); v.src=src(i); loaded=true; bars[i].style.width='0'; marks(); }
+    var wd=0, tries=0;
+    function go(){ if(userPaused||!inView) return; if(!loaded) load(i); var p=v.play(); if(p&&p.catch) p.catch(function(){}); clearTimeout(wd); wd=setTimeout(watch,4500); }
+    /* watchdog: a video that is still empty after a few seconds gets reloaded; after two failed tries, move to the next one */
+    function watch(){ if(userPaused||!inView||document.hidden) return; if(v.readyState>=2){ tries=0; return; } if(++tries<=2){ var t=v.currentTime; v.load(); if(t) try{v.currentTime=t;}catch(_){} go(); } else { tries=0; load(i+1); go(); } }
+    v.addEventListener('error',function(){ if(inView&&!userPaused){ tries=0; setTimeout(function(){ load(i+1); go(); },800); } });
     v.addEventListener('ended',function(){ load(i+1); go(); });
     v.addEventListener('timeupdate',function(){ if(v.duration) bars[i].style.width=(v.currentTime/v.duration*100)+'%'; });
     playBtn.addEventListener('click',function(){ userPaused=!userPaused; setBtn(); if(userPaused) v.pause(); else { inView=true; go(); } });
