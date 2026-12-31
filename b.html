@@ -239,6 +239,34 @@ section.blk{padding-block:96px}
 .will-side .don-row{justify-content:flex-start}
 .btn.bit{background:#fff;color:#0B2230;box-shadow:0 8px 24px -12px rgba(21,20,19,.45),inset 0 0 0 1.5px #22B8C8}
 .btn.bit:hover{box-shadow:0 12px 30px -12px rgba(21,20,19,.5),inset 0 0 0 2px #22B8C8}
+/* ===== reels: testimony videos, one after another; a click on the video opens the donation page ===== */
+#reels{background:var(--bg-2)}
+.rl-body{display:flex;justify-content:center}
+.rl{position:relative;width:100%;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#151413;box-shadow:0 24px 60px -24px rgba(21,20,19,.6),0 0 0 1.5px rgba(201,161,63,.55)}
+.rl-stage{position:absolute;inset:0;display:block;cursor:pointer}
+.rl-stage video{display:block;width:100%;height:100%;object-fit:cover;background:#151413}
+.rl-cta{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;font-weight:800;font-size:.98rem;background:linear-gradient(180deg,#EED688,#C9A13F 55%,#B8923A);color:var(--ink);box-shadow:0 8px 22px -8px rgba(0,0,0,.7)}
+.rl-stage:hover .rl-cta,.rl-stage:focus-visible .rl-cta{transform:translateX(-50%) scale(1.05)}
+.rl-stage:focus-visible{outline:3px solid var(--gold-hi);outline-offset:-3px;border-radius:22px}
+.rl-prog{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;pointer-events:none;z-index:2}
+.rl-prog i{flex:1 1 0;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.rl-prog b{display:block;height:100%;width:0;background:#EED688}
+.rl-ctrl{position:absolute;top:22px;left:10px;display:flex;gap:8px;z-index:3}
+.rl-ctrl button{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(21,20,19,.62);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(238,214,136,.6)}
+.rl-ctrl button:hover{background:rgba(21,20,19,.85)}
+.rl-ctrl button:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px}
+.rl-ctrl svg{width:18px;height:18px;fill:currentColor}
+.rl-ctrl .snd-on,.rl-ctrl [aria-pressed="true"] .snd-off,.rl-ctrl .ic-play{display:none}
+.rl-ctrl [aria-pressed="true"] .snd-on{display:block}
+.rl-ctrl .paused .ic-play{display:block}.rl-ctrl .paused .ic-pause{display:none}
+.rl-wrap{position:relative;width:min(340px,100%)}
+.rl-arr{all:unset;box-sizing:border-box;position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--ink);color:var(--gold-hi);box-shadow:0 8px 22px -10px rgba(21,20,19,.6),inset 0 0 0 1.5px rgba(201,161,63,.6);z-index:4;transition:transform .2s}
+.rl-arr:hover{transform:translateY(-50%) scale(1.08)}
+.rl-arr:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rl-arr svg{width:24px;height:24px;fill:currentColor}
+.rl-prev{right:-74px}.rl-next{left:-74px}
+@media (max-width:520px){.rl-arr{width:42px;height:42px;background:rgba(21,20,19,.62);color:#fff}.rl-prev{right:8px}.rl-next{left:8px}}
+@media (prefers-reduced-motion:reduce){.rl-cta,.rl-arr{transition:none}}
 .gallery{display:flex;flex-direction:column;gap:16px}
 .g-row{display:flex;gap:16px}
 .gallery .g-row img{height:100%;object-fit:cover}
@@ -686,6 +714,35 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
   </div>
 </section>
 
+<!-- ===== reels: testimony videos (from the kollel, 31.12), play one after another; click = donation page ===== -->
+<section class="blk" id="reels" aria-labelledby="rlT">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">מספרים על הרב</span>
+      <h2 id="rlT">אבא <span class="foil">של כולם</span></h2>
+      <p class="tag">בנו, תלמידיו ורבני העיר</p>
+      <svg class="orn"><use href="#orn"/></svg>
+    </div>
+    <div class="rl-body">
+      <div class="rl-wrap reveal">
+      <button type="button" class="rl-arr rl-prev" id="rlPrev" aria-label="הסרטון הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7-1.6-1.6L12.8 12 7.4 6.6z"/></svg></button>
+      <div class="rl">
+        <a class="rl-stage js-donate" id="rlLink" href="#contact" aria-label="לתרומה עכשיו (נפתח בחלון חדש). ברקע סרטון שבו מספרים על הרב">
+          <video id="rlV" muted playsinline preload="none" poster="media/reels/reel-1.webp" width="720" height="1280" aria-hidden="true"></video>
+          <span class="rl-cta" aria-hidden="true">לתרומה עכשיו ←</span>
+        </a>
+        <div class="rl-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="rl-ctrl">
+          <button type="button" id="rlPlay" aria-label="השהיית הסרטונים"><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <button type="button" id="rlSnd" aria-pressed="false" aria-label="הפעלת קול"><svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9.2l1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg><svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM15.5 8.5a5 5 0 0 1 0 7l-1.1-1.1a3.4 3.4 0 0 0 0-4.8zM18 6a8.5 8.5 0 0 1 0 12l-1.1-1.1a7 7 0 0 0 0-9.8z"/></svg></button>
+        </div>
+      </div>
+      <button type="button" class="rl-arr rl-next" id="rlNext" aria-label="הסרטון הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l1.6 1.6L11.2 12l5.4 5.4L15 19l-7-7z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== the Rav, part 2: the will ===== -->
 <section class="blk dark" id="will">
   <div class="wrap">
@@ -1085,6 +1142,34 @@ var CONFIG = {
     st.addEventListener('focusin',function(){hold=true;tick();}); st.addEventListener('focusout',function(){hold=false;tick();});
     document.addEventListener('visibilitychange',function(){hold=document.hidden;tick();});
     setPP(); tick();
+  })();
+
+  /* ---------- reels: one after another, muted until the sound button; plays only while on screen ---------- */
+  (function(){
+    var v=$('rlV'); if(!v) return;
+    var N=4, i=0, started=false, inView=false, userPaused=false, loaded=false;
+    var bars=[].slice.call(document.querySelectorAll('.rl-prog b'));
+    var playBtn=$('rlPlay'), sndBtn=$('rlSnd');
+    var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce) userPaused=true;
+    function src(k){ return 'media/reels/reel-'+(k+1)+'.mp4'; }
+    function setBtn(){ var p=userPaused||!inView; playBtn.classList.toggle('paused',userPaused); playBtn.setAttribute('aria-label',userPaused?'הפעלת הסרטונים':'השהיית הסרטונים'); }
+    function marks(){ bars.forEach(function(b,k){ b.style.width=k<i?'100%':(k>i?'0':b.style.width); }); }
+    function load(k){ i=(k+N)%N; v.poster='media/reels/reel-'+(i+1)+'.webp'; v.src=src(i); loaded=true; bars[i].style.width='0'; marks(); }
+    function go(){ if(userPaused||!inView) return; if(!loaded) load(i); var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+    v.addEventListener('ended',function(){ load(i+1); go(); });
+    v.addEventListener('timeupdate',function(){ if(v.duration) bars[i].style.width=(v.currentTime/v.duration*100)+'%'; });
+    playBtn.addEventListener('click',function(){ userPaused=!userPaused; setBtn(); if(userPaused) v.pause(); else { inView=true; go(); } });
+    sndBtn.addEventListener('click',function(){ v.muted=!v.muted; sndBtn.setAttribute('aria-pressed',v.muted?'false':'true'); sndBtn.setAttribute('aria-label',v.muted?'הפעלת קול':'השתקת קול'); if(!v.muted && v.paused){ userPaused=false; setBtn(); inView=true; go(); } });
+    function jump(d){ load(i+d); userPaused=false; setBtn(); inView=true; go(); }
+    $('rlPrev').addEventListener('click',function(){ jump(-1); });
+    $('rlNext').addEventListener('click',function(){ jump(1); });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting && !loaded){ v.preload='metadata'; load(i); } }); },{rootMargin:'600px 0px'}).observe(v);
+      new IntersectionObserver(function(en){ en.forEach(function(x){ inView=x.isIntersecting; if(inView) go(); else v.pause(); setBtn(); }); },{threshold:.5}).observe(v);
+    } else { inView=true; load(0); go(); }
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) v.pause(); else go(); });
+    setBtn();
   })();
 
   /* ---------- click counter for donate / Bit buttons (numbers only, no personal data) ---------- */
