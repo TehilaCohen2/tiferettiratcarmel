@@ -241,13 +241,21 @@ section.blk{padding-block:96px}
 .btn.bit:hover{box-shadow:0 12px 30px -12px rgba(21,20,19,.5),inset 0 0 0 2px #22B8C8}
 /* ===== reels: testimony videos, one after another; a click on the video opens the donation page ===== */
 #reels{background:var(--bg-2)}
-.rl-body{display:flex;justify-content:center}
+.rl-band{position:relative;overflow:hidden}
+.rl-body{position:relative;display:flex;justify-content:center;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+@media (min-width:821px){
+  #reels{padding-bottom:0}
+  .rl-band{background:#151413;padding-block:28px}
+  .rl-band::before{content:"";position:absolute;inset:-80px;background:var(--rl-bg,none) center/cover no-repeat;filter:blur(44px) brightness(.42) saturate(1.15);transform:scale(1.1);transition:background-image .6s}
+  .rl-band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,20,19,.55),rgba(21,20,19,0) 30%,rgba(21,20,19,0) 70%,rgba(21,20,19,.55));pointer-events:none}
+  #reels .rl-wrap{width:min(560px,calc((100vh - 130px) * .5625))}
+  #reels .rl-arr{width:58px;height:58px}
+  #reels .rl-arr svg{width:28px;height:28px}
+  #reels .rl-prev{right:-96px}#reels .rl-next{left:-96px}
+}
 .rl{position:relative;width:100%;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#151413;box-shadow:0 24px 60px -24px rgba(21,20,19,.6),0 0 0 1.5px rgba(201,161,63,.55)}
 .rl-stage{position:absolute;inset:0;display:block;cursor:pointer}
 .rl-stage video{display:block;width:100%;height:100%;object-fit:cover;background:#151413}
-.rl-cta{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;font-weight:800;font-size:.98rem;background:linear-gradient(180deg,#EED688,#C9A13F 55%,#B8923A);color:var(--ink);box-shadow:0 8px 22px -8px rgba(0,0,0,.7)}
-.rl-stage:hover .rl-cta,.rl-stage:focus-visible .rl-cta{transform:translateX(-50%) scale(1.05)}
-.rl-stage:focus-visible{outline:3px solid var(--gold-hi);outline-offset:-3px;border-radius:22px}
 .rl-prog{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;pointer-events:none;z-index:2}
 .rl-prog i{flex:1 1 0;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
 .rl-prog b{display:block;height:100%;width:0;background:#EED688}
@@ -266,7 +274,7 @@ section.blk{padding-block:96px}
 .rl-arr svg{width:24px;height:24px;fill:currentColor}
 .rl-prev{right:-74px}.rl-next{left:-74px}
 @media (max-width:520px){.rl-arr{width:42px;height:42px;background:rgba(21,20,19,.62);color:#fff}.rl-prev{right:8px}.rl-next{left:8px}}
-@media (prefers-reduced-motion:reduce){.rl-cta,.rl-arr{transition:none}}
+@media (prefers-reduced-motion:reduce){.rl-arr,.rl-band::before{transition:none}}
 .gallery{display:flex;flex-direction:column;gap:16px}
 .g-row{display:flex;gap:16px}
 .gallery .g-row img{height:100%;object-fit:cover}
@@ -723,13 +731,14 @@ body.a11y-high dialog.doc,body.a11y-high dialog.doc *{background:#fff!important;
       <p class="tag">בנו, תלמידיו ורבני העיר</p>
       <svg class="orn"><use href="#orn"/></svg>
     </div>
+  </div>
+  <div class="rl-band" id="rlBand">
     <div class="rl-body">
       <div class="rl-wrap reveal">
       <button type="button" class="rl-arr rl-prev" id="rlPrev" aria-label="הסרטון הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7-1.6-1.6L12.8 12 7.4 6.6z"/></svg></button>
       <div class="rl">
-        <a class="rl-stage js-donate" id="rlLink" href="#contact" aria-label="לתרומה עכשיו (נפתח בחלון חדש). ברקע סרטון שבו מספרים על הרב">
+        <a class="rl-stage js-donate" id="rlLink" href="#contact" aria-label="סרטון שבו מספרים על הרב. לחיצה פותחת את דף התרומה (בחלון חדש)">
           <video id="rlV" muted playsinline preload="none" poster="media/reels/reel-1.webp" width="720" height="1280" aria-hidden="true"></video>
-          <span class="rl-cta" aria-hidden="true">לתרומה עכשיו ←</span>
         </a>
         <div class="rl-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
         <div class="rl-ctrl">
@@ -1155,7 +1164,8 @@ var CONFIG = {
     function src(k){ return 'media/reels/reel-'+(k+1)+'.mp4'; }
     function setBtn(){ var p=userPaused||!inView; playBtn.classList.toggle('paused',userPaused); playBtn.setAttribute('aria-label',userPaused?'הפעלת הסרטונים':'השהיית הסרטונים'); }
     function marks(){ bars.forEach(function(b,k){ b.style.width=k<i?'100%':(k>i?'0':b.style.width); }); }
-    function load(k){ i=(k+N)%N; v.poster='media/reels/reel-'+(i+1)+'.webp'; v.src=src(i); loaded=true; bars[i].style.width='0'; marks(); }
+    var band=$('rlBand');
+    function load(k){ i=(k+N)%N; v.poster='media/reels/reel-'+(i+1)+'.webp'; if(band) band.style.setProperty('--rl-bg','url(media/reels/reel-'+(i+1)+'.webp)'); v.src=src(i); loaded=true; bars[i].style.width='0'; marks(); }
     function go(){ if(userPaused||!inView) return; if(!loaded) load(i); var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
     v.addEventListener('ended',function(){ load(i+1); go(); });
     v.addEventListener('timeupdate',function(){ if(v.duration) bars[i].style.width=(v.currentTime/v.duration*100)+'%'; });
